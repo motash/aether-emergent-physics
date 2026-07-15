@@ -26,6 +26,7 @@ Each `PaperX_*/` folder contains the draft manuscript (`.tex`, `.pdf`), figures,
 result data** (`.json`).
 
 ## Data availability
-Only **summary-level** result data (~1 MB of JSON) is included here. The **full raw simulation
-arrays (~5 GB)** and the **simulation code** are available on request. Manuscript numbers trace to
+Only **summary-level** result data (~1 MB of JSON) is included here, alongside the **simulation and
+verification code** (`.py`) in each paper's `sims/`/`code/` folders and the top-level `VERIFICATION/`.
+The **full raw simulation arrays (~5 GB)** are available on request. Manuscript numbers trace to
 SHA-256-manifested production data files.
