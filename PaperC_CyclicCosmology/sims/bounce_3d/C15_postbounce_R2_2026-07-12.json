@@ -1,0 +1,12 @@
+{
+ "claim": "C15 post-bounce velocity scramble (homology broken)",
+ "source_ckpt": "pilot_quant2_ckpt.pt",
+ "it": 14000,
+ "tsim": 13.911184302371785,
+ "n_alive": 30047,
+ "H_fit": 0.051771794314049296,
+ "hubble_fit_R2": -0.013026729476488974,
+ "frac_outflow": 0.6417945219156654,
+ "frac_infall": 0.35820547808433456,
+ "reading": "R2<0 (or near 0) => flow is NOT homologous v=H r; mixed infall/outflow = elastic ringdown scramble"
+}

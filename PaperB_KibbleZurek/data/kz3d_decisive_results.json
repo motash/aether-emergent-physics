@@ -1,0 +1,14 @@
+{
+ "mode": "decisive",
+ "N": 256,
+ "taus": [25, 50, 100, 200, 400, 800],
+ "n": [0.00014986395835876466, 8.785724639892578e-05, 5.4275989532470704e-05,
+       3.14176082611084e-05, 1.9347667694091798e-05, 1.1706352233886719e-05],
+ "bin_counts": [25143, 14740, 9106, 5271, 3246, 1964],
+ "slope": -0.7351198698790459,
+ "prediction_MF": -0.75,
+ "prediction_O3_critical": -0.875,
+ "PASS": true,
+ "counts_ok": false,
+ "_provenance": "DGX spark-00c5, kz3d_dgx.py --mode decisive, amplitude-matched counting, 10 seeds, 61750 s (17.2 GPU-h), completed 2026-07-03; pasted from check_kz3d_dgx.ps1 output"
+}

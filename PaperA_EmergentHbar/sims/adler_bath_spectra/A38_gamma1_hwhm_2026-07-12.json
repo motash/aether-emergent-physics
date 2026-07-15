@@ -1,0 +1,12 @@
+{
+ "claim": "A38 Gamma_1(M=16) trace-mode coherence linewidth (direct HWHM fit)",
+ "source": "spectra_m16.npz",
+ "spectrum": "Skx_1 (k=1 x-mode PSD)",
+ "omega_1_peak": 1.4074335088082273,
+ "peak_height": 0.004919684465232024,
+ "FWHM": 0.002039804817775215,
+ "Gamma_1_HWHM": 0.0010199024088876074,
+ "w_halfmax_lo": 1.4064290736230667,
+ "w_halfmax_hi": 1.408468878440842,
+ "method": "direct spectral half-maximum width (Prony/ESPRIT unusable per L219)"
+}

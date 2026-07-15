@@ -1,0 +1,93 @@
+{
+ "mode": "prod-coulomb",
+ "backend": "cupy",
+ "params": {
+  "L": 256,
+  "omega0": 2.0,
+  "g": 0.05,
+  "r_core": 1.5,
+  "yukawa_lambda_aB": 4.2,
+  "dt": 0.1,
+  "T1": 150000.0,
+  "T2": 30000.0,
+  "sample_every": 5,
+  "sigma_kick": 7.5,
+  "kick_odd": 0.6
+ },
+ "power_cut": 1e-08,
+ "envelope_E1": -0.0025000000000000005,
+ "arms": {
+  "coulomb": {
+   "peaks_even": [
+    {
+     "omega": 2.0010504190920724,
+     "power": 628179973.1059297,
+     "E": -0.0022980041391233996,
+     "channel": "even"
+    },
+    {
+     "omega": 2.0027427274720537,
+     "power": 7313267.794360138,
+     "E": -0.0006056957591420442,
+     "channel": "even"
+    },
+    {
+     "omega": 2.00303219968132,
+     "power": 1016326.5284905195,
+     "E": -0.0003162235498757049,
+     "channel": "even"
+    }
+   ],
+   "peaks_odd": [
+    {
+     "omega": 2.002723483541855,
+     "power": 315698.66427648865,
+     "E": -0.0006249396893407422,
+     "channel": "odd"
+    },
+    {
+     "omega": 2.0031149226682166,
+     "power": 52425.26999340524,
+     "E": -0.0002335005629792164,
+     "channel": "odd"
+    }
+   ],
+   "modes": [
+    {
+     "odd_fraction": 0.05,
+     "radial_nodes_on_axis": 0,
+     "omega": 2.0010504190920724,
+     "E": -0.0022980041391233996,
+     "channel": "even"
+    },
+    {
+     "odd_fraction": 0.248,
+     "radial_nodes_on_axis": 1,
+     "omega": 2.002723483541855,
+     "E": -0.0006249396893407422,
+     "channel": "odd"
+    },
+    {
+     "odd_fraction": 0.237,
+     "radial_nodes_on_axis": 1,
+     "omega": 2.0027427274720537,
+     "E": -0.0006056957591420442,
+     "channel": "even"
+    },
+    {
+     "odd_fraction": 0.055,
+     "radial_nodes_on_axis": 1,
+     "omega": 2.00303219968132,
+     "E": -0.0003162235498757049,
+     "channel": "even"
+    }
+   ],
+   "a_B": 10.0,
+   "omega0_eff": 2.0033484232311958,
+   "ratio_E2s_over_E1": 0.26357470329583216,
+   "deg_2s2p_split_over_E2": 0.031771611255717896,
+   "ratio_E3_over_E1": 0.13760791135751915,
+   "deg_3_even_odd_split": 0.2615965412095452
+  }
+ }
+}

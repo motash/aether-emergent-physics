@@ -1,0 +1,63 @@
+{
+ "o3": "kcore convergence: r_min@bounce -> l0 as kcore -> inf (floor-bounce proof)",
+ "params": {
+  "N": 251,
+  "NB": 618,
+  "l0": 0.5,
+  "kappa": 2.0
+ },
+ "cells": [
+  {
+   "sigma_c": 2.0,
+   "ke_frac": 0.4,
+   "n_bounces": 17,
+   "snapped_frac": 0.16,
+   "rmin_bounce": [
+    0.394,
+    0.319,
+    0.338,
+    0.345,
+    0.314,
+    0.335
+   ],
+   "a_min": 0.444,
+   "virial_end": 0.457,
+   "regime": "CYCLIC",
+   "kcore": 100.0
+  },
+  {
+   "sigma_c": 2.0,
+   "ke_frac": 0.4,
+   "n_bounces": 3,
+   "snapped_frac": 0.128,
+   "rmin_bounce": [
+    0.293,
+    0.451,
+    0.411
+   ],
+   "a_min": 0.506,
+   "virial_end": 0.559,
+   "regime": "CYCLIC",
+   "kcore": 300.0
+  },
+  {
+   "sigma_c": 2.0,
+   "ke_frac": 0.4,
+   "n_bounces": 22,
+   "snapped_frac": 0.162,
+   "rmin_bounce": [
+    0.427,
+    0.481,
+    0.463,
+    0.464,
+    0.456,
+    0.455
+   ],
+   "a_min": 0.535,
+   "virial_end": 0.486,
+   "regime": "CYCLIC",
+   "kcore": 1000.0
+  }
+ ],
+ "wall_s": 1002.4
+}

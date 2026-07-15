@@ -1,0 +1,297 @@
+% Paper G — "Why Kelvin–Bjerknes gravity fails without a clock"
+% Target: EPJ C (primary; svjour class swap at submission) / PRE Letters (fallback, this REVTeX form)
+% Status: full draft from validated data (all numbers from the simulation ledger, 2026-06/07 campaign)
+\documentclass[aps,pre,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,hyperref}
+
+\begin{document}
+
+\title{Why Kelvin--Bjerknes gravity fails without a clock:\\
+exact no-go results and a measured phase-locking rescue for acoustic analogue gravity}
+
+\author{Mohamed~T.~Shabaan}
+\email{mohamed.shabaan@gmail.com}
+\thanks{ORCID: 0009-0000-9877-6795}
+\affiliation{Independent Researcher}
+
+\date{\today}
+
+\begin{abstract}
+The nineteenth-century proposal that gravitation could emerge from hydrodynamic or elastic
+interactions between pulsating inclusions in a medium (Kelvin, Bjerknes) has never been given a
+complete quantitative autopsy. We provide one, using exactly solvable models and validated lattice
+simulations. First, we prove and numerically confirm a family of \emph{static} no-go results: in
+linear elasticity the far field of a dilatation center is screened exactly (an Eshelby-type
+cancellation between radial tension and hoop compression; measured residual $\le 0.33\%$, flat in
+distance), anharmonic corrections decay as $1/r^{3}$, and static like-signed sinks \emph{repel}.
+Second, we show the \emph{dynamic} channel works mechanically but fails dynamically: two breathing
+inclusions coupled by the exact retarded monopole interaction reproduce Newton's inverse-square
+attraction with measured prefactor $0.994\pm0.006$ of the Bjerknes prediction
+$\rho\langle\dot V_{1}\dot V_{2}\rangle/4\pi r^{2}$ and composition independence at the $2.5\%$
+level---\emph{but only for phase-locked in-phase oscillators}. Integrating the retarded
+delay-differential dynamics of self-sustained (van der Pol) breathers shows the anti-phase
+(repulsive) attractor dominates the in-phase basin $3{:}1$ throughout the Newtonian window
+$kr\!\ll\!1$, with a measured basin inversion only beyond $kr\!\approx\!4.8$: self-sustained
+Kelvin--Bjerknes gravity self-destructs. A single additional ingredient rescues the channel: a
+weak global monochromatic drive (``pump'') entrains all breathers above a measured capture
+threshold of $6$--$8\times$ the mutual coupling pressure, enforcing universal in-phase
+attraction. A Bloch-mode audit of the constrained lattice shows the resulting Newtonian sector is
+carried by an instantaneous constraint pressure rather than a gapless propagating mode, structurally
+mirroring the constraint/radiative split of general relativity. The analogue-gravity moral is sharp:
+monopole-channel emergent gravity requires a global clock, and inherits from it falsifiable
+stability constraints ($|\dot G/G|$ bounds translate directly into pump-stability bounds).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Analogue and emergent-gravity programs repeatedly rediscover the oldest such proposal: Bjerknes'
+demonstration that two spheres pulsating \emph{in phase} in an incompressible fluid attract with an
+inverse-square force~\cite{bjerknes1906,crum1975}, and Kelvin-era attempts to build gravitation from
+sinks or pulsators hosted by an elastic medium. The proposal fails---everyone ``knows'' this---but
+the failure is folklore: the static and dynamic channels fail for different, individually
+instructive reasons, and one of the failure modes can be repaired at a stated, falsifiable price.
+This paper supplies the quantitative autopsy and the repair.
+
+We work in the simplest host that supports both channels: an isotropic elastic/acoustic medium
+(density $\rho$, sound speed $c$), simulated with a velocity--pressure finite-difference
+time-domain (FDTD) scheme whose instrument-grade accuracy we validate independently (Sec.~II), and,
+for oscillator dynamics, exact retarded delay-differential equations (DDE). All claims below are
+either theorems in the linear theory or measurements with stated instrument calibrations.
+
+\section{Instruments and validation}
+\emph{FDTD medium.} A staggered-grid $p,\mathbf{u}$ integrator on lattices up to $192^{3}$ with
+quadratic-ramp sponge boundaries. Point breathers are Gaussian-smeared monopole sources
+$q(t)=\dot V(t)$. Calibration: the effective source strength $Q_{\rm eff}$ measured on a far-field
+shell agrees with the analytic smeared-source value to $0.56\%$ at $192^{3}$ (sponge-echo
+contamination at $96^{3}$, $5.3\%$, is documented and excluded by box-doubling checks).
+
+\emph{Exact pair force.} For two monopoles $\dot V_{i}(t)=A_{i}\cos(\omega t+\phi_{i})$ at
+separation $r$, the time-averaged retarded interaction force (attraction positive) is
+\begin{equation}
+F=\frac{\rho A_{1}A_{2}}{8\pi}\!\left[\frac{\cos(kr+\Delta\phi)}{r^{2}}
++\frac{k\,\sin(kr+\Delta\phi)}{r}\right],
+\label{eq:exact}
+\end{equation}
+with $k=\omega/c$, $\Delta\phi=\phi_{2}-\phi_{1}$. The FDTD cross-stress instrument (phasor
+accumulation with exact single-source subtraction) reproduces Eq.~\eqref{eq:exact} including its
+retardation sign flips to $4\%$.
+
+\section{Static no-go results}
+\emph{(a) Eshelby screening.} In linear elasticity a dilatation center (misfit inclusion) produces
+a purely deviatoric exterior field: the radial tension is cancelled by hoop compression, so a second
+dilatation center feels \emph{no} volume force. Measured: interaction energy of two misfit
+inclusions in a relaxed lattice is flat in separation to $\le 0.33\%$ of the self-energy scale
+(measured live; see code), with no residual trend. An anisotropic control (cubic anisotropy switched on) develops the expected
+residual interaction, decaying as $d^{-2.2}$---consistent with the known $d^{-3}$-to-$d^{-2}$
+(dimension-dependent) anharmonic tails and confirming the instrument sees interactions when they
+exist.
+
+\emph{(b) Static sinks repel.} For steady sinks (constant $\dot V<0$) the interaction is
+$F\propto-\rho\,\dot V_{1}\dot V_{2}/4\pi r^{2}$: \emph{like} sinks repel; attraction would require
+opposite signs, i.e.\ a source--sink pair, which annihilates. Gravitation cannot be built from
+static volume defects in a linear medium. \emph{(c) Anharmonic rescue fails.} The leading nonlinear
+(anharmonic) correction to (a) produces an interaction decaying as $1/r^{3}$: never Newtonian.
+
+\section{The dynamic channel: form and constant}
+With breathing (time-periodic) inclusions the Bjerknes mechanism evades all static no-gos.
+De-retarding Eq.~\eqref{eq:exact} ($kr\to0$ at fixed phase lock) the interaction is Newtonian.
+Measured on the validated instrument at $192^{3}$: log-slope of $F(r)$ equal to $-1.969$
+($-1.999$ in the pilot at smaller smearing), asymptotic prefactor
+\begin{equation}
+\frac{F_{\rm meas}}{\rho\langle\dot V_{1}\dot V_{2}\rangle/4\pi r^{2}}=0.994\pm0.006,
+\end{equation}
+and composition independence (unequal amplitudes $A_{1}\ne A_{2}$ at fixed product) holding to
+$2.5\%$. The mass analogue is $m_{i}\propto A_{i}$: the force is proportional to the product of the
+individual ``charges,'' as gravity requires. We emphasize the scope of this number: $0.994\pm0.006$
+is the measured ratio of the lattice force to the \emph{Bjerknes formula} within the toy medium---a
+statement about the fidelity of the mechanism, not a comparison of any effective $G$ with
+observation. An independent $192^{3}$ cross-machine reproduction confirms the asymptotic
+intercept at $0.994\pm0.004$.
+
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_force_law}
+\caption{\label{fig:force}(a) Measured time-averaged force between two in-phase breathers
+($192^{3}$ FDTD) against the exact retarded formula; de-retarded points follow a pure power law of
+slope $-1.969$. (b) The ratio to the Bjerknes prediction extrapolates in $1/r$ to
+$0.994\pm0.006$ (near-field lattice corrections carry the $1/r$ envelope; box-doubling checks
+exclude image forces at the sub-percent level).}
+\end{figure}
+
+\section{Phase-lock autopsy: the channel self-destructs}
+Equation~\eqref{eq:exact} makes attraction a \emph{phase} question: $\Delta\phi=0$ attracts,
+$\Delta\phi=\pi$ repels (in the Newtonian window $kr<\pi/2$; beyond, retardation flips signs---the
+measured force table is reproduced sign-identically under both phase conventions, making the
+conclusion convention-immune). For \emph{self-sustained} breathers (van der Pol limit-cycle
+oscillators, natural frequency $\omega_{0}$, weak nonlinearity $\mu=0.02$) coupled by the exact
+retarded interaction, the locked state is decided by the delay dynamics. Integrating the DDE over a
+$kr$ grid with four initial phases each and coupling escalation:
+\begin{itemize}
+\item Newtonian window ($kr=0.6,1.2,2.0$): both in-phase and anti-phase attractors exist;
+the \emph{anti-phase (repulsive) basin dominates 3:1}.
+\item $kr\approx\pi$: no lock (coupling null).
+\item $kr=4.8$: basins invert (in-phase 3:1)---attraction, but far outside the Newtonian window.
+\end{itemize}
+A live FDTD anchor (van der Pol breathers embedded in the medium) reproduces the DDE locked phase at
+$kr=1.2$ to $4\%$. Conclusion: with no further ingredient, a population of self-sustained breathers
+predominantly anti-phase-locks and \emph{repels}; Kelvin--Bjerknes gravity dies not statically but
+dynamically, by phase-lock selection.
+
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_basin_map}
+\caption{\label{fig:basins}(a) Locked-phase branches of the retarded DDE versus $kr$ (four initial
+phases, coupling escalation); stars: live-FDTD anchors, which select the same branches (values to
+$1$--$4\%$; at $kr=4.8$ the anchor trajectory converges into the in-phase basin). (b) Basin
+fractions: the repulsive anti-phase basin dominates $3{:}1$ throughout the Newtonian window,
+inverting only at $kr=4.8$; near $kr\approx\pi$ quadrature starts fail to lock.}
+\end{figure}
+
+\section{The rescue: a global pump}
+Add one ingredient: a weak global monochromatic drive $p_{\rm pump}=P_{0}\cos\omega t$ acting
+identically on every breather (a ``clock''). The competition is between mutual (anti-phase-selecting)
+coupling of scale $p_{\rm mut}=\rho\omega_{0}^{2}A/4\pi r$ and the pump. Vectorized driven-pair DDE
+integrations (converged at $5000$ periods; locked-state drift at machine floor $10^{-15}$) give a
+sharp, reproducible result: for
+\begin{equation}
+P_{0}\gtrsim6\text{--}8\times p_{\rm mut}
+\end{equation}
+\emph{all} initial phases are captured into the in-phase state: universal attraction, with the
+mass-product force law of Sec.~IV. Below threshold the anti-phase attractor survives. The channel is
+therefore \emph{conditional}: monopole-channel emergent gravity exists if and only if the medium
+carries a global phase reference. Because $G_{\rm eff}$ then inherits the pump's amplitude and
+frequency stability, observational bounds $|\dot G/G|<10^{-13}\,\mathrm{yr}^{-1}$ translate directly
+into fractional-stability requirements on the clock---a falsifiable consequence rather than a free
+rescue.
+
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_pump_threshold}
+\caption{\label{fig:pump}(a) Locked phase of anti-phase-started pairs versus pump strength: full
+capture into the in-phase state completes between $6$ and $8\times p_{\rm mut}$ (shaded: measured
+transition zone with critical phase wandering). (b) Residual tail drift of the captured state
+falls exponentially with pump strength over thirteen decades (dashed: the Adler-bound prediction
+$\lambda\propto P_{0}$, Appendix~\ref{app:lock}), the measured lock-rigidity lever
+behind the $\dot G/G$ stability argument.}
+\end{figure}
+
+\section{What carries the force: constraint, not radiation}
+A Bloch-mode audit of the host lattice (six-band dynamical matrix of a cubic cell with
+inextensibility penalty $K_{L}$ scanned over $10^{2}$--$10^{6}$, shear--rotation coupling, and
+orientation stiffness) shows no gapless mode carrying monopole weight: transverse branches are
+gapless and $K_{L}$-independent (the ``light''/shear sector), while the longitudinal branch
+stiffens as $\sqrt{K_{L}}$ and carries \emph{all} monopole weight. In the constrained
+(incompressible) limit the Newtonian interaction is thus mediated by an instantaneous constraint
+pressure, not by a propagating carrier---the same constraint-versus-radiative split familiar from
+the ADM decomposition of general relativity, arising here in a Newtonian lattice for the same
+structural reason. Retardation reappears at finite $K_{L}$, consistent with Eq.~\eqref{eq:exact}.
+
+\section{Discussion}
+The autopsy yields three portable lessons for emergent-gravity model building. (1)~Static defect
+gravity in linear media is excluded exactly, not approximately; anharmonicity does not save it.
+(2)~Dynamic monopole gravity has the right force law and the right composition behavior at the
+percent level, but phase-lock dynamics generically select repulsion; any proposal in this class
+must state its synchronization mechanism. (3)~The minimal such mechanism---a global pump---is not
+free: it is a preferred clock, it must be fantastically stable to respect $\dot G/G$ bounds, and its
+energy budget couples the gravitational sector to the medium's thermodynamics. Within the broader
+research program this paper supports, the pump is promoted to an explicit postulate whose further
+consequences (mass universality, arrow of time, de Broglie-clock structure) are examined elsewhere;
+here we confine ourselves to the mechanically validated statements above.
+
+\emph{Data and code availability.} The solver scripts (FDTD instrument, DDE integrators,
+Bloch audit) and the summary outputs (force-law table, pump-threshold scan, phase-lock map) are
+archived and will be deposited with the submission; the raw FDTD fields and DDE trajectories were
+not retained and are regenerable from the scripts.
+
+\appendix
+\section{The constraint/radiative mapping, stated exactly}
+\label{app:map}
+The claim in Sec.~VII is structural, and we state here exactly what maps and what does not.
+In the constrained lattice, write the equations of motion with the inextensibility conditions
+enforced by Lagrange multipliers $\lambda_{b}$ (bond tensions). Force balance on the multipliers
+gives the divergence law $\nabla\!\cdot\!\sigma[\lambda]=f$ (an elliptic equation: given the
+sources, the tension field is fixed instantaneously on the constraint surface), while the
+transverse displacement modes remain gapless and propagate. In the ADM form of general relativity,
+the lapse and shift are likewise non-dynamical multipliers enforcing the Hamiltonian and momentum
+constraints; in the Newtonian limit the Hamiltonian constraint reduces to the elliptic
+$\nabla^{2}\Phi=4\pi G\rho$, while only the transverse-traceless sector propagates. The
+correspondence is therefore:
+multipliers $\lambda_{b}\leftrightarrow(N,N^{i})$;
+elliptic tension law $\leftrightarrow$ Hamiltonian constraint (Newtonian limit);
+gapless transverse lattice modes $\leftrightarrow$ TT radiation;
+absence of a gapless longitudinal carrier $\leftrightarrow$ absence of propagating scalar gravity.
+What does \emph{not} map---and we make no such claim---is the dynamical content: the lattice has
+no diffeomorphism invariance, no nonlinear self-coupling of the constraint sector, and the
+constraint force is scalar (monopolar), not spin-2. The analogy is a statement about \emph{where
+the Newtonian force lives} in a constrained field theory (in the multiplier sector, instantaneously
+on-shell), which both systems share for the same structural reason: a local constraint plus
+sources implies an elliptic, non-radiative mediation channel.
+
+\section{Analytic injection-locking bound for the pump channel}
+\label{app:lock}
+The pump rescue of Sec.~VI has a closed-form existence condition, derived entirely from the
+retarded kernel---no new ingredient and no fit. Write the van der Pol breathers (natural frequency
+$\omega_{0}$, weak nonlinearity $\mu$, limit-cycle amplitude $A$) forced at resonance by the global
+pump $p_{\rm pump}=P_{0}\cos\omega_{0}t$ and coupled mutually by the retarded interaction of
+strength $g_{ij}=\kappa\rho/(4\pi r_{ij})$.
+
+\emph{Single pumped breather.} The slow-phase (Adler) reduction for the phase lag $\varphi$ against
+the drive is
+\begin{equation}
+\dot\varphi=\Delta\omega-\varepsilon_{p}\sin\varphi,\qquad
+\varepsilon_{p}=\frac{\kappa P_{0}}{2A\omega_{0}} .
+\label{eq:adler}
+\end{equation}
+Locking exists iff $|\Delta\omega|\le\varepsilon_{p}$; within lock the equilibrium is
+$\varphi^{*}=\arcsin(\Delta\omega/\varepsilon_{p})$ and small phase deviations decay at rate
+$\lambda=\varepsilon_{p}\cos\varphi^{*}\simeq\kappa P_{0}/2A\omega_{0}$ (deep lock)---a lock rigidity
+\emph{linear in the pump amplitude}.
+
+\emph{Collective pull of a cluster.} For a compact $N$-cluster ($k\bar r\ll1$) the retarded mutual
+term shifts the stiffness of the in-phase collective mode,
+$\delta(\omega_{0}^{2})=-(N-1)\bar g\,\omega_{0}^{2}\cos(k\bar r)$, i.e.\ an effective detuning
+$\Delta\omega_{\rm coll}\simeq(\omega_{0}/2)(N-1)\bar g=(N-1)\kappa\rho\omega_{0}/(8\pi\bar r)$.
+
+\emph{Capture bound.} Entrainment of the collective mode requires
+$\varepsilon_{p}\gtrsim|\Delta\omega_{\rm coll}|$, hence
+\begin{equation}
+P_{0}^{*}\gtrsim c_{1}\,(N-1)\,p_{\rm mut},\qquad
+p_{\rm mut}\equiv\frac{\rho\omega_{0}^{2}A}{4\pi\bar r},
+\label{eq:capture}
+\end{equation}
+with $c_{1}=O(1)$ absorbing the finite depth of the competing anti-phase attractor (which raises the
+naive $c_{1}\simeq A/2$).
+
+\emph{Confrontation (all numbers pre-existing, no fits).} (i)~The measured pair threshold---full
+capture between $6$ and $8\times p_{\rm mut}$ (Sec.~VI)---gives $c_{1}\approx6$--$8$ at $N=2$,
+consistent with Eq.~\eqref{eq:capture}. (ii)~The cluster $\kappa$-scan loses lock when $N\kappa$
+exceeds a constant (deficits $\propto(N\kappa)^{2}$; a cluster that fails at $\kappa=10^{-3}$
+re-locks at $\kappa=10^{-4}$), precisely the $(N-1)\bar g$ pull of Eq.~\eqref{eq:capture} crossing
+the fixed bandwidth $\varepsilon_{p}$. (iii)~The lock rigidity $\lambda\propto P_{0}$ of
+Eq.~\eqref{eq:adler} predicts exponentially falling residual drift; the measured captured-state
+drift falls $2\times10^{-3}\!\to\!10^{-5}\!\to\!10^{-7}\!\to\!10^{-10}\!\to\!2\times10^{-15}$ as
+$P_{0}/p_{\rm mut}=8,10,12,15,20$ (the final rung is the representative worst-start value; the
+best of three starts reaches $7\times10^{-18}$)---log-drift linear in $P_{0}$, the lever plotted in
+Fig.~\ref{fig:pump}(b).
+
+The bound follows from the retarded kernel itself, so no superluminal element enters: the
+instantaneous Newtonian limit is carried by the constraint pressure (Appendix~\ref{app:map}), while
+the pump fixes only the \emph{phase} of the sources. Because $G_{\rm eff}$ inherits the lock rigidity
+$\lambda\propto P_{0}$, fractional pump-amplitude noise $\delta P_{0}/P_{0}$ maps onto force-sign
+stability with the measured exponential margin, making the $\dot G/G$ bound of Sec.~VI a checkable
+chain rather than a slogan.
+
+\begin{thebibliography}{9}
+\bibitem{bjerknes1906} V.~F.~K. Bjerknes, \emph{Fields of Force} (Columbia Univ.\ Press, New York, 1906).
+\bibitem{crum1975} L.~A. Crum, J.~Acoust.\ Soc.\ Am.\ \textbf{57}, 1363 (1975).
+\bibitem{neppiras1980} E.~A. Neppiras, Phys.\ Rep.\ \textbf{61}, 159 (1980).
+\bibitem{oguz1990} H.~N. O\u{g}uz and A. Prosperetti, J.~Fluid Mech.\ \textbf{218}, 143 (1990).
+\bibitem{eshelby1957} J.~D. Eshelby, Proc.\ R.\ Soc.\ Lond.\ A \textbf{241}, 376 (1957).
+\bibitem{barcelo2011} C. Barcel\'o, S. Liberati, and M. Visser, Living Rev.\ Relativ.\ \textbf{14}, 3 (2011).
+\bibitem{pikovsky2001} A. Pikovsky, M. Rosenblum, and J. Kurths, \emph{Synchronization} (Cambridge Univ.\ Press, 2001).
+\bibitem{uzan2011} J.-P. Uzan, Living Rev.\ Relativ.\ \textbf{14}, 2 (2011). % dot-G/G bounds
+\bibitem{adm1962} R. Arnowitt, S. Deser, and C.~W. Misner, in \emph{Gravitation: An Introduction to Current Research} (Wiley, 1962).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,50 @@
+{
+ "problem": "shared Meep evanescent-barrier (W=0.15, WP=0.30, c=1)",
+ "solver": "our 1D staggered-Yee FDTD (wave_tunneling scheme) + steady-state quadrature + ref subtraction",
+ "resolution": 32,
+ "DX": 0.03125,
+ "DT": 0.015625,
+ "settle_periods": 160,
+ "rows": [
+  {
+   "d": 2.0,
+   "T_ours": 0.004382022951526509,
+   "T_exact": 0.00437203824197298,
+   "rel_dev_pct": 0.2283765374619222,
+   "amp_ratio": 0.06619685001211545
+  },
+  {
+   "d": 4.0,
+   "T_ours": 6.4092451493847645e-06,
+   "T_exact": 6.390198257194225e-06,
+   "rel_dev_pct": 0.29806418242338933,
+   "amp_ratio": 0.00253164870181168
+  },
+  {
+   "d": 6.0,
+   "T_ours": 9.36059946787335e-09,
+   "T_exact": 9.326361766194084e-09,
+   "rel_dev_pct": 0.36710672969356545,
+   "amp_ratio": 9.675019104825246e-05
+  },
+  {
+   "d": 8.0,
+   "T_ours": 1.3672851795340346e-11,
+   "T_exact": 1.3611602575975416e-11,
+   "rel_dev_pct": 0.44997801708547597,
+   "amp_ratio": 3.697681948916151e-06
+  },
+  {
+   "d": 10.0,
+   "T_ours": 1.8779975096330173e-14,
+   "T_exact": 1.986580927876724e-14,
+   "rel_dev_pct": 5.465844190891413,
+   "amp_ratio": 1.370400492422933e-07
+  }
+ ],
+ "wall_s": 13.076107025146484,
+ "accuracy_d2to8_pct_min": 0.2283765374619222,
+ "accuracy_d2to8_pct_max": 0.44997801708547597,
+ "note": "d=10 (T~2e-14) is at/below the FDTD noise floor; report d<=8. Compare to Meep res32 6.6-9.6%, res64 4.5-9.3%.",
+ "provenance": "s3_ours_meep_problem.py, local CPU fp64, 2026-07-07"
+}

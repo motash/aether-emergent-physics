@@ -1,0 +1,94 @@
+{
+ "mode": "pilot-recheck",
+ "backend": "cupy",
+ "params": {
+  "L": 128,
+  "omega0": 2.0,
+  "g": 0.0625,
+  "r_core": 1.5,
+  "yukawa_lambda_aB": 4.2,
+  "dt": 0.1,
+  "T1": 50000.0,
+  "T2": 20000.0,
+  "sample_every": 5,
+  "sigma_kick": 6.0,
+  "kick_odd": 0.6
+ },
+ "power_cut": 1e-08,
+ "envelope_E1": -0.00390625,
+ "arms": {
+  "coulomb": {
+   "peaks_even": [
+    {
+     "omega": 1.9998395925082464,
+     "power": 77938326.79638866,
+     "E": -0.0035088307229493854,
+     "channel": "even"
+    },
+    {
+     "omega": 2.0022871904593575,
+     "power": 437426.1455407953,
+     "E": -0.0010612327718382275,
+     "channel": "even"
+    }
+   ],
+   "peaks_odd": [
+    {
+     "omega": 2.0024356754240347,
+     "power": 62109.54773533864,
+     "E": -0.0009127478071611073,
+     "channel": "odd"
+    }
+   ],
+   "modes": [
+    {
+     "odd_fraction": 0.053,
+     "radial_nodes_on_axis": 0,
+     "omega": 1.9998395925082464,
+     "E": -0.0035088307229493854,
+     "channel": "even"
+    },
+    {
+     "odd_fraction": 0.013,
+     "radial_nodes_on_axis": 1,
+     "omega": 2.0022871904593575,
+     "E": -0.0010612327718382275,
+     "channel": "even"
+    },
+    {
+     "odd_fraction": 0.93,
+     "radial_nodes_on_axis": 0,
+     "omega": 2.0024356754240347,
+     "E": -0.0009127478071611073,
+     "channel": "odd"
+    }
+   ],
+   "a_B": 8.0,
+   "omega0_eff": 2.0033484232311958,
+   "ratio_E2s_over_E1": 0.30244627217188663,
+   "deg_2s2p_split_over_E2": 0.13991743245915803
+  },
+  "yukawa": {
+   "peaks_even": [
+    {
+     "omega": 2.001359972093284,
+     "power": 65003373.11743198,
+     "E": -0.0019884511379117953,
+     "channel": "even"
+    }
+   ],
+   "peaks_odd": [],
+   "modes": [
+    {
+     "odd_fraction": 0.047,
+     "radial_nodes_on_axis": 0,
+     "omega": 2.001359972093284,
+     "E": -0.0019884511379117953,
+     "channel": "even"
+    }
+   ],
+   "a_B": 8.0,
+   "omega0_eff": 2.0033484232311958
+  }
+ }
+}

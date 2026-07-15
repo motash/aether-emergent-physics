@@ -1,0 +1,15 @@
+{
+ "tau_trap": 32.49,
+ "r_h_max": 68.96875,
+ "rho_peak": 9.891,
+ "t_peak": 31.0,
+ "reversal": true,
+ "bounce": true,
+ "trapped_forms": true,
+ "scheme": "muscl",
+ "N": 2048,
+ "v0": 1.5,
+ "alpha": 0.6,
+ "dr": 0.0625,
+ "wall_s": 33.6
+}

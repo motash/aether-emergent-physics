@@ -1,0 +1,19 @@
+{
+ "tag": "v2decisive_n3e4",
+ "N": 9939,
+ "NB": 28134,
+ "kf": 0.4,
+ "kcore": 2500.0,
+ "tmax": 90.0,
+ "dt_final": 0.001,
+ "arm": "off",
+ "seed": 0,
+ "P0": 0.0,
+ "wp": 50.0,
+ "W_pump": 0.0,
+ "dE_books": 0.0003669400192158645,
+ "n_burgers_census": 8385,
+ "n_swap_census": 8169,
+ "virial_end": 1.0004757324203635,
+ "wall_s": 7848.7
+}

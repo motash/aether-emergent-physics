@@ -1,0 +1,44 @@
+{
+ "claim_boundaries": "apparent acoustic trapped surface + singularity-free bounce (Gemini 2026-07-11; NO unmodified 'horizon'; red-shift beyond 1st-order scheme)",
+ "runs": {
+  "v1": {
+   "trapped": 22.91,
+   "r_h_max": 72.0,
+   "t_form": 0.1,
+   "t_gone": 22.035,
+   "rho_peak": 9.4398,
+   "t_peak": 19.509,
+   "reversal_t": 20.006,
+   "PASS_a": true,
+   "PASS_c": true
+  },
+  "v2": {
+   "trapped": 22.91,
+   "r_h_max": 72.0,
+   "t_form": 0.1,
+   "t_gone": 23.011,
+   "rho_peak": 10.4917,
+   "t_peak": 19.764,
+   "reversal_t": 20.005,
+   "PASS_a": true,
+   "PASS_c": true
+  },
+  "v9": {
+   "trapped": 23.09,
+   "r_h_max": 72.0,
+   "t_form": 0.5999999999999943,
+   "t_gone": 23.010000000000005,
+   "rho_peak": 10.2088,
+   "t_peak": 20.012,
+   "reversal_t": 21.007000000000005,
+   "PASS_a": true,
+   "PASS_c": true
+  }
+ },
+ "cross_run": {
+  "trapped_mean": 22.97,
+  "trapped_sd": 0.08485281374238557,
+  "rho_peak_mean": 10.046766666666667,
+  "rho_peak_sd": 0.4444580995124537
+ }
+}

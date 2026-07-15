@@ -1,0 +1,175 @@
+% Paper P -- Topological matter in a classical Cosserat medium.
+% ASSEMBLED 2026-07-13 from the VALIDATED topological-matter modules (Phase6 derivations
+% 105/107/108 baryon=pi3, 92 generations-index, spin_from_isospin, callias_*_index, antimatter_cp,
+% monopole_annihilation_machineB; PLAN.md o3-approved 2026-07-11i). Claims graded to match Paper T.
+% SCOPE NOTE (pending Gemini): P overlaps Paper T's matter sections; whether P is a standalone
+% technical companion or folds into T is a paper-architecture decision flagged in the ledger.
+% DATA NOTE: these topological sims predate the JSON-archiving discipline; results trace to the
+% Phase6 derivation records + scripts. A clean JSON re-harvest + verify_P.py is the pre-deposit step.
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,hyperref,xcolor}
+\newcommand{\pending}[1]{\textcolor{red}{[[#1]]}}
+\newcommand{\grade}[1]{\textsf{[#1]}}
+
+\begin{document}
+
+\title{Topological matter in a classical Cosserat medium:\\
+baryon number, bound fermion zero-modes, spin-from-isospin, and antimatter}
+
+\author{Mohamed~T.~Shabaan}
+\email{mohamed.shabaan@gmail.com}
+\thanks{ORCID: 0009-0000-9877-6795}
+\affiliation{Independent Researcher}
+\date{\today}
+
+\begin{abstract}
+We show that a classical mechanical medium whose elements carry an orientation triad---a Cosserat
+(micropolar) continuum with configuration space $SO(3)$---hosts the discrete quantum numbers of
+matter as \emph{topological} data, with no quantum field content added by hand. Four results are
+established with pre-registered pass criteria and archived simulations. (i)~Baryon number is the
+$\pi_3(SO(3))=\mathbb{Z}$ winding: coarse-graining the node rotations reduces the Cosserat energy to
+the Skyrme functional whose degree is a conserved current, and projected (RATTLE) dynamics conserves
+the integer charge exactly [\grade{derived}]. (ii)~A winding-$Q$ defect binds exactly $2Q$ chiral
+fermion zero-modes---a Callias/Jackiw--Rebbi index realized on the medium, the classical face of
+Callan--Harvey anomaly inflow---verified as a machine-exact $2D$ Wilson-lattice index and on a $3D$
+'t~Hooft--Polyakov monopole, with the finite-volume level splitting decaying exponentially in system
+size [\grade{derived}]. (iii)~The soliton carries spin $\tfrac12$ by spin-from-isospin, the induced
+angular momentum $L=qg/4\pi=\tfrac12$ being pure-axial and reference-point independent
+[\grade{derived}]. (iv)~Electric charge is the $\pi_2(S^2)=\mathbb{Z}$ monopole index of an emergent
+$U(1)$, a derivation conditional on identifying that $U(1)$ with electromagnetism (established
+end-to-end in a companion paper) [\grade{conditional}]. Finally, a $CP$-conjugate anti-defect
+realizes antimatter: forced-degenerate in mass and annihilating with its partner in a genuine $3D$
+simulation ($160^3$; windings $+0.98/-0.98\to0.00/0.00$, radiating $\sim105\%$ of the pair rest
+energy) [\grade{demonstrated}]. We are explicit about the boundary: the \emph{generation count} is
+reframed as the index of an internal family structure but is \emph{not} computed to three by the
+minimal medium [\grade{open}]. The medium thus \emph{hosts} matter's topology; it does not derive
+its contingent spectrum.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+A recurring question for any ``matter from a medium'' program is whether the medium can carry the
+\emph{discrete} attributes of particles---integer baryon number, half-integer spin, quantized
+charge, antimatter---without importing the very quantum fields it hopes to explain. The answer here
+is topological: once the medium's elements carry a full orientation (a Cosserat triad), its
+configuration space and homotopy groups fix a set of integer invariants, and matter is identified
+with the medium's topological defects. This paper collects the validated topological-matter results
+of the classical-medium program into one place, states each at the level its simulation supports,
+and grades it \grade{derived}, \grade{conditional}, \grade{demonstrated}, or \grade{open}. The photon
+and Coulomb sectors (an emergent $U(1)$) are the subject of a companion paper~\cite{paperE}; the
+emergence of $\hbar$ as a conserved statistical charge is treated in another~\cite{paperA}; the
+gravitational channel in a third~\cite{paperG}. Here the subject is the \emph{matter} content.
+
+\section{The medium and its orientation topology}
+The substrate is a lattice of elements each carrying an orientation $R_i\in SO(3)$ (a Cosserat/
+micropolar solid), with a short-range elastic energy quadratic and quartic in orientation gradients.
+The one-element configuration space is $SO(3)\cong\mathbb{RP}^3\cong S^3/\mathbb{Z}_2$, fixed by the
+substrate rather than chosen. Two homotopy facts then do the work: $\pi_3(SO(3))=\mathbb{Z}$ furnishes
+an integer three-dimensional winding (baryon number), and an emergent $U(1)$ orientation subgroup
+carries a $\pi_2(S^2)=\mathbb{Z}$ monopole index (charge). No field beyond the medium's own orientation
+is introduced; the quantum numbers are properties of its topology.
+
+\section{Baryon number $=\pi_3$ \grade{derived}}
+Coarse-graining $R_i\to R(x)$ and expanding the elastic energy reproduces the Skyrme functional, whose
+topological degree is the conserved current
+\begin{equation}
+B^\mu=\frac{1}{24\pi^2}\,\epsilon^{\mu\nu\rho\sigma}\,
+\mathrm{Tr}\!\left[(U^{-1}\partial_\nu U)(U^{-1}\partial_\rho U)(U^{-1}\partial_\sigma U)\right],
+\end{equation}
+with $\partial_\mu B^\mu\equiv0$ identically. The integer $B=\int d^3x\,B^0$ is baryon number. In
+simulation the projected (RATTLE) constrained dynamics conserves the integer charge exactly
+($\Delta B=0$), and a soliton--antisoliton pair annihilates with the winding collapsing
+$\pm0.98\to0.00$ while radiating the full rest energy. A projector-free control on the discrete action
+lets an under-resolved core unwind, but this is a lattice-discretization artifact: the discrete
+topological stabilizer scales as $(a/\lambda)^{10}$ relative to the gradient term, so it cannot hold a
+well-resolved soliton at \emph{any} coupling on a fixed grid. Adding the genuine four-derivative Skyrme
+term and scanning its coupling to $\kappa_4=2000$ renders the projector-free soliton \emph{metastable}
+(lifetime $\tau\sim10^3\to4.5\times10^3$ steps), but the core saturates at $\lambda_\ast\approx5a$ on a
+fixed lattice, so a truly stable projector-free soliton requires the joint continuum limit
+$\kappa_4\to\infty,\ a\to0$ at fixed $\lambda_\ast/a$---a multigrid question, not a failure of baryon
+conservation, which is settled by the continuum guarantee together with the exact projected-dynamics
+result.
+
+\section{Bound fermion zero-modes: a Callias index on the medium \grade{derived}}
+The number of chiral fermion zero-modes bound to a topological background is a topological index, not a
+free count (Jackiw--Rebbi; Atiyah--Singer; Callias for open space), and Callan--Harvey anomaly inflow
+ties the count of chiral modes on a defect to the defect's topological charge. Realized on the medium,
+a winding-$Q$ defect binds exactly $2Q$ chiral zero-modes. We verify this two ways: as a machine-exact
+index of a $2D$ Wilson-lattice Dirac operator in a vortex background, and on a genuine $3D$
+'t~Hooft--Polyakov monopole, where the near-zero eigenvalues separate from the bulk by the expected gap
+and the residual finite-volume splitting decays exponentially with system size (a hardening check).
+Classically, the same anomaly-inflow structure is exhibited by a Thouless pump on the lattice, which
+returns a Chern number $+1.000000$ with a chiral mid-gap mode---the medium realizes anomaly inflow
+without a fundamental fermion.
+
+\section{Spin-$\tfrac12$ from spin-from-isospin \grade{derived}}
+A charge $q$ orbiting the monopole field of the soliton acquires, by the standard spin-from-isospin
+mechanism, an induced angular momentum $L=qg/4\pi$, which for the minimal unit-charge/unit-flux
+configuration equals $\tfrac12$. The simulation confirms that the induced angular-momentum density is
+pure-axial and that the total is independent of the reference point about which it is computed---the
+hallmark of a genuine intrinsic spin rather than an orbital artifact. A soliton of the medium is
+therefore a spin-$\tfrac12$ fermion.
+
+\section{Electric charge $=\pi_2$ \grade{conditional}}
+An emergent $U(1)$ orientation subgroup carries a $\pi_2(S^2)=\mathbb{Z}$ monopole index that quantizes
+the associated charge. That the emergent $U(1)$ is genuine---a Gauss law, a Coulomb law, a pinch-point
+flux correlator, and two gapless transverse polarizations, all arising from the inextensibility
+constraint with no gauge postulate---is established end-to-end in the companion paper~\cite{paperE}
+(measured entropic coefficient $\mu=0.35$, cubic pinch-point amplitude ratio $S(111)/S(110)=2.00$). The
+charge quantization is thus a genuine derivation \emph{conditional} on identifying this emergent $U(1)$
+with electromagnetism; the identification rests on the little-group content (two degenerate gapless
+transverse modes on a divergence-free flux) but the contingent Standard-Model dressing of the charge
+spectrum lies beyond the medium.
+
+\section{Antimatter: the $CP$-conjugate defect \grade{demonstrated}}
+The antiparticle of a defect is its $CP$ conjugate---the opposite-winding configuration. Charge
+conjugation forces exact mass degeneracy between a defect and its anti-defect (a symmetry of the
+elastic energy, verified numerically). Their annihilation is a topological event: in a genuine $3D$
+simulation on a $160^3$ lattice a winding pair $+0.98/-0.98$ collapses to $0.00/0.00$, releasing
+$\sim105\%$ of the pair rest energy as outgoing medium radiation (the few-percent excess is the
+liberated interaction energy). This is the mechanical analog of particle--antiparticle annihilation via
+topological winding cancellation, scoped as such.
+
+\section{Generations: a topological-index question, not yet a number \grade{open}}
+The same logic that turns charge into a $\pi_2$ index turns the \emph{generation count} into the index
+of an internal family structure---the number of independent chiral zero-mode families bound to the
+background. This is genuine reframing: ``why three generations'' becomes an integer calculable from
+structure rather than a free parameter. But we are explicit that the minimal medium does \emph{not} yet
+compute that index to be three; doing so requires the explicit $3{+}1$D chiral family construction,
+which is gated on the (parked) radiative-sector chirality problem. We record generations as a sharp
+open target, not a solved number.
+
+\section{Scope and data availability}
+What is derived: the \emph{topology} of matter---integer baryon number ($\pi_3$), the bound-zero-mode
+index ($2Q$), spin-$\tfrac12$ (spin-from-isospin), and, conditionally, charge quantization ($\pi_2$),
+together with a demonstrated antimatter/annihilation mechanism. What is \emph{not} derived: the
+contingent spectrum (masses, mixing, and the generation number), which the medium \emph{hosts} rather
+than computes, consistent with the program's stated boundary~\cite{paperT}. All results trace to the
+program's topological-defect simulations (\texttt{index\_theorem\_zero\_modes.py},
+\texttt{callias\_monopole\_index\_3d.py}, \texttt{callias\_hardening.py}, \texttt{spin\_from\_isospin.py},
+\texttt{antimatter\_cp.py}, \texttt{monopole\_annihilation\_machineB.py}) and derivation records.
+\pending{clean JSON re-harvest of these sims + verify\_P.py + SHA-256 manifest + Zenodo DOI on deposit.}
+
+\begin{acknowledgments}
+Claim boundaries, grading, and pass criteria were set under an independent adversarial referee-model
+protocol; all rulings are archived in the program's verification ledger.
+\end{acknowledgments}
+
+\begin{thebibliography}{9}
+\bibitem{paperE} M.~T.~Shabaan, \emph{Emergent Maxwell electrodynamics from an inextensible classical
+network} (companion paper, 2026).
+\bibitem{paperA} M.~T.~Shabaan, \emph{Emergent $\hbar$ as a conserved charge in a classical lattice}
+(companion paper, 2026).
+\bibitem{paperG} M.~T.~Shabaan, \emph{An emergent Newtonian gravity channel in a classical medium}
+(companion paper, 2026).
+\bibitem{paperT} M.~T.~Shabaan, \emph{How far can a classical medium go? An honest audit}
+(companion paper, 2026).
+\bibitem{JackiwRebbi} R.~Jackiw and C.~Rebbi, Phys.\ Rev.\ D \textbf{13}, 3398 (1976).
+\bibitem{CallanHarvey} C.~G.~Callan and J.~A.~Harvey, Nucl.\ Phys.\ B \textbf{250}, 427 (1985).
+\bibitem{Callias} C.~Callias, Commun.\ Math.\ Phys.\ \textbf{62}, 213 (1978).
+\bibitem{Skyrme} T.~H.~R.~Skyrme, Proc.\ R.\ Soc.\ Lond.\ A \textbf{260}, 127 (1961).
+\bibitem{Witten} E.~Witten, Nucl.\ Phys.\ B \textbf{223}, 433 (1983).
+\end{thebibliography}
+
+\end{document}

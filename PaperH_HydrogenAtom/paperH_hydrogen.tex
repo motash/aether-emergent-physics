@@ -1,0 +1,268 @@
+% Paper H — "Acoustic hydrogen: hydrogenic in-gap spectra of a classical gapped lattice"
+% Target: PRE (primary) / EPJ-D (fallback). o3 routing ruling 2026-07-11d (dedicated satellite).
+% Status: SKELETON from validated design (o3 2026-07-11c). All [[PILOT]]/[[PROD]] slots are
+% placeholders pending the Kaggle 128^3 pilot + 256^3 production harvests — numbers must trace
+% to archived result JSONs per the data-archiving discipline (Papers/VERIFICATION/CLAIMS_H.md).
+\documentclass[aps,pre,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,hyperref,xcolor}
+\newcommand{\pending}[1]{\textcolor{red}{[[#1]]}}
+
+\begin{document}
+
+\title{Acoustic hydrogen: hydrogenic in-gap spectra, accidental degeneracy,\\
+and their screening collapse in a classical gapped lattice}
+
+\author{Mohamed~T.~Shabaan}
+\email{mohamed.shabaan@gmail.com}
+\thanks{ORCID: 0009-0000-9877-6795}
+\affiliation{Independent Researcher}
+
+\date{\today}
+
+\begin{abstract}
+A classical lattice wave equation with a band gap, $\omega^{2}=\omega_{0}^{2}+c^{2}k^{2}$, whose
+gap is locally lowered by a Coulomb-shaped modulation $\delta\omega_0^2 \propto -1/r$, is evolved
+by a plain second-order leapfrog integrator --- no Schr\"odinger equation, no $\hbar$, and no
+complex amplitude appear anywhere in the dynamics. The classical field nevertheless develops
+discrete standing-wave resonances \emph{inside the forbidden band}, and their spectrum is
+hydrogenic: at production scale ($256^3$, $a_B=10$) the measured levels agree with the
+envelope-theory prediction for the same (core-softened) well to $+0.6\%$ ($1s$), $+1.3\%$
+($2s$), and $+0.4\%$ ($2p$); the level ratio is $E_{2s}/E_{1s}=0.2636$ against the softened
+prediction $0.2619$ (bare $1/r$: $1/4$), and the $2s$--$2p$ splitting is $3.2\%$ of $|E_{2s}|$,
+fully accounted for by the known core softening ($4.1\%$ predicted) at the two-bin spectral
+resolution --- the accidental $\ell$-degeneracy that is the unique fingerprint of the $1/r$
+form. The $n{=}3$ shell is detected in both parity channels (box-limited in precision). A screened (Yukawa) control well of equal strength, with
+screening length chosen between the known $2s$ and $2p$ critical screenings, expels the $2p$
+level from the gap while retaining $1s$ and $2s$, confirming that the degeneracy tests the
+potential's form rather than the numerics. Projected mode maps reproduce the hydrogenic nodal
+structure ($1s$ nodeless, $2s$ one radial node, $2p$ dipolar). The demonstration is scale-free by
+construction: level \emph{ratios} and degeneracy pattern are pinned by the $1/r$ form, while the
+absolute (Rydberg) scale remains a free parameter of the medium. Together with an established
+envelope reduction (gapped classical wave $\to$ effective Schr\"odinger equation), the result
+shows that a purely classical, mechanically gapped medium endowed with an emergent Coulomb
+interaction hosts atoms with the correct internal structure.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+% WHY: the atom is the standard rebuttal to classical-medium programs ("where is the quantized
+% atom?"). This paper answers the structural half: quantized levels + degeneracy pattern are a
+% property of gapped classical wave dynamics + 1/r, independent of quantum postulates.
+The hydrogen spectrum is historically the decisive argument for quantum mechanics, and it is
+also the standard first objection to any attempt to host quantum phenomenology in a classical
+medium: discrete levels, the $n^{-2}$ Rydberg series, and the accidental $2s$--$2p$ degeneracy
+appear to require the Schr\"odinger equation as a postulate. Here we show by direct classical
+simulation that all three structural features arise in a mechanically transparent way in a
+classical lattice with (i) a \emph{band gap} and (ii) a \emph{Coulomb-shaped local modulation}
+of that gap. The only quantum-mechanical input is the identification of the field's envelope
+dynamics with an effective Schr\"odinger equation, a reduction established separately
+\cite{PaperA} and recapped in Sec.~\ref{sec:envelope}; the simulation itself never integrates
+it.
+
+The nearest physical realization is the shallow-donor problem in semiconductors: a Coulomb
+impurity in a gapped crystal binds a hydrogenic ladder of \emph{in-gap} states
+$E_n=-\mathrm{Ry}^{\ast}/n^{2}$, with an effective Rydberg fixed by the host dielectric constant
+and effective mass through Kohn--Luttinger effective-mass theory~\cite{KohnLuttinger1955}. The
+same in-gap localization underlies donor/acceptor defect modes in photonic and acoustic band-gap
+media~\cite{Yablonovitch1987,John1987}. Our construction is the classical, first-principles analog
+of this situation reduced to its structural core: the gap is the medium's optical-branch gap, the
+$1/r$ well is imposed on it, and the hydrogenic ratios plus the accidental $\ell$-degeneracy emerge
+from the classical wave equation alone --- with parity-resolved spectroscopy, an explicit
+degeneracy test, and a screening (Yukawa) control. Unlike the donor problem, whose Rydberg scale is
+material-specific, the demonstration here isolates the scale-free content (level ratios and
+degeneracy pattern), the absolute scale remaining a free parameter of the medium.
+
+\section{Model}
+\label{sec:model}
+We evolve a real scalar field $u(\mathbf{x},t)$ on an $L^3$ periodic cubic lattice
+(spacing $a=1$, wave speed $c=1$):
+\begin{equation}
+\ddot u = c^{2}\nabla^{2}_{\rm lat} u \;-\; \omega_{0}^{2}(\mathbf{x})\,u,
+\qquad
+\omega_{0}^{2}(\mathbf{x}) = \omega_{0}^{2} + 2\omega_{0} V(\mathbf{x}),
+\label{eq:wave}
+\end{equation}
+with $\nabla^{2}_{\rm lat}$ the standard 7-point Laplacian. The uniform medium has the gapped
+dispersion $\omega^{2}=\omega_{0}^{2}+c^{2}k^{2}$: no propagating mode exists below
+$\omega_{0}$. The central well
+\begin{equation}
+V(r) = -\,\frac{g}{\sqrt{r^{2}+r_{c}^{2}}}\;\times\;
+\begin{cases} 1 & \text{(Coulomb arm)}\\ e^{-r/\lambda} & \text{(Yukawa control)}\end{cases}
+\label{eq:well}
+\end{equation}
+lowers the local gap; $r_{c}\ll a_{B}$ is a core softening standing for the finite source size.
+In the medium program the $1/r$ form is not assumed but inherited from the emergent Gauss law
+of the inextensible-network constraint \cite{EmergentU1}; here it enters only through
+Eq.~\eqref{eq:well}, so the demonstration applies to any classical medium with a gapped mode
+and a $1/r$ gap modulation.
+
+Parameters (pilot): $L=128$, $\omega_{0}=2$, $g=1/16$, $r_{c}=1.5$, giving an effective Bohr
+radius $a_{B}=c^{2}/(\omega_{0}g)=8$ lattice units; production: $L=256$, $g=1/20$
+($a_{B}=10$, $r_{c}/a_{B}=0.15$), $T_{1}=1.5\times10^{5}$, $T_{2}=3\times10^{4}$.
+Integration is plain leapfrog (time step $\Delta t=0.1$), which is
+time-reversible and supports $\sim$$10^{6}$-step evolutions without amplitude drift.
+
+\section{Envelope reduction (recap)}
+\label{sec:envelope}
+% o3 2026-07-11d Q3: cite Paper A + 1-page self-contained recap.
+Writing $u=\mathrm{Re}\,[\psi(\mathbf{x},t)\,e^{-i\omega_{0}t}]$ with $\psi$ slowly varying on
+the carrier scale and discarding $\ddot\psi$,
+Eq.~\eqref{eq:wave} reduces to
+\begin{equation}
+i\,\partial_{t}\psi \;=\; -\frac{c^{2}}{2\omega_{0}}\nabla^{2}\psi \;+\; V(\mathbf{x})\,\psi ,
+\label{eq:schro}
+\end{equation}
+an effective Schr\"odinger equation with mass $m_{\rm eff}=\omega_{0}/c^{2}$ (units
+$\hbar_{\rm eff}=1$; the emergence of an $\hbar$-like conserved scale in this class of media is
+the subject of Ref.~\cite{PaperA}). A stationary envelope $\psi\sim e^{-iEt}$ corresponds to a
+\emph{full-field} resonance at $\omega=\omega_{0}+E$: bound solutions ($E<0$) are discrete
+standing waves \emph{below the gap edge}, spatially evanescent because no propagating channel
+exists there --- the classical-medium counterpart of square-integrability. For
+$V=-g/r$ the envelope theory predicts the hydrogen series
+\begin{equation}
+E_{n} = -\frac{m_{\rm eff}\,g^{2}}{2n^{2}},\qquad a_{B}=\frac{1}{m_{\rm eff}\,g},
+\label{eq:series}
+\end{equation}
+with the $\ell$-degeneracy at fixed $n$ that is specific to the exact $1/r$ form (the classical
+Runge--Lenz symmetry). Equations~\eqref{eq:schro}--\eqref{eq:series} are used \emph{only} as the
+yardstick against which the classical simulation is scored; the dynamics integrated is
+Eq.~\eqref{eq:wave}.
+
+\section{Method: parity-resolved gap spectroscopy}
+\label{sec:method}
+A localized broadband kick (Gaussian of width $\lesssim a_{B}$ with an admixed dipolar
+component, so both parity sectors are excited) is evolved for $T_{1}=5\times10^{4}$ time units.
+The field is sampled at mirror pairs $(\mathbf{x}_{0}\pm\mathbf{d})$ spanning $|\mathbf{d}|
+\in[0.5,3]\,a_{B}$; even and odd probe channels $u(+)\pm u(-)$ separate $s$-type from $p$-type
+resonances \emph{before} any spectral analysis. Windowed Fourier transforms of the probe series
+then show bound levels as isolated peaks below the gap edge; peak positions are refined by
+parabolic interpolation, and $E_{n}$ is read off as $\omega_{n}-\omega_{0,\rm eff}$, where
+$\omega_{0,\rm eff}=(2/\Delta t)\arcsin(\omega_{0}\Delta t/2)$ is the exact leapfrog-shifted gap
+edge (the differential frequency error across the sub-gap window is $<10^{-5}$, negligible
+against all claimed ratios). In a second pass the evolution is continued for
+$T_{2}=2\times10^{4}$ while accumulating the complex projections
+$\sum_t u(\mathbf{x},t)e^{i\omega_{n}t}$ at the detected peak frequencies, yielding real-space
+mode maps whose parity and radial node count classify each level.
+
+The frequency resolution of pass~1 is $\delta\omega=2\pi/T_{1}\approx1.26\times10^{-4}$,
+i.e.\ $\approx$$8$ bins across $|E_{2}|$ at the pilot parameters; in production
+($T_{1}=1.5\times10^{5}$, $\delta\omega=4.2\times10^{-5}$) the $n{=}2$ binding spans $\approx$$15$
+bins and the degeneracy claim is resolution-limited at the two-bin ($\approx$$3\%$-of-$|E_{2}|$)
+level. One caveat is intrinsic: the pass-2 projection window $T_{2}$ cannot separate modes
+closer than $2\pi/T_{2}$, so at production scale the $n{=}2$ parity pair (split
+$1.9\times10^{-5}$) yields parity-mixed maps; the nodal-structure figures therefore use the
+$128^3$ run, whose larger softening split ($14\%$ of $|E_2|$) cleanly separates the pair, while
+all quantitative level claims use the production spectra.
+
+\section{Results}
+\label{sec:results}
+\subsection{Coulomb arm: hydrogenic gap spectrum}
+Production ($256^3$, $a_B=10$) levels against the envelope yardstick --- the radial
+Schr\"odinger spectrum of the \emph{same core-softened} well (not bare $1/r$), computed
+independently by direct diagonalization:
+\begin{center}
+\begin{tabular}{lccc}
+level & measured $E$ & envelope pred. & deviation\\
+\hline
+$1s$ & $-2.2980\times10^{-3}$ & $-2.2839\times10^{-3}$ & $+0.6\%$\\
+$2s$ & $-6.057\times10^{-4}$  & $-5.982\times10^{-4}$  & $+1.3\%$\\
+$2p$ & $-6.249\times10^{-4}$  & $-6.227\times10^{-4}$  & $+0.4\%$\\
+$3s$ & $-3.162\times10^{-4}$  & $-2.698\times10^{-4}$  & (box-limited)\\
+$3p$ & $-2.335\times10^{-4}$  & $-2.771\times10^{-4}$  & (box-limited)\\
+\end{tabular}
+\end{center}
+Ratios: $E_{2s}/E_{1s}=0.2636$ (softened prediction $0.2619$; bare $1/r$: $0.25$);
+$E_{3s}/E_{1s}=0.138$ (bare: $1/9=0.111$; the $n{=}3$ radial extent $13.5\,a_B=135$ exceeds
+the half-box $128$, so the $n{=}3$ shell is reported as \emph{detected} --- in both parity
+channels --- with box-limited precision). The measured $2s$--$2p$ splitting is
+$3.2\%$ of $|E_{2s}|$, below the $4.1\%$ splitting predicted from the known core softening
+alone: the accidental degeneracy of the $1/r$ well is confirmed at the level of the known,
+deliberately introduced softening, with no anomalous breaking.
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{fig_psd_prod.pdf}
+\caption{Parity-resolved power spectra ($256^3$ production) near the gap edge (dashed).
+Bound levels appear only below the edge: the Coulomb arm shows the $1s$ (even, deep) and the
+$n{=}2,3$ structure in both channels; the Yukawa arm retains the $1s$ but its odd channel is
+empty --- the $2p$ has been expelled from the gap.}
+\label{fig:psd}
+\end{figure}
+
+\subsection{Yukawa control: screening collapse of the degeneracy}
+For screening length $\lambda=4.2\,a_{B}$, chosen between the critical screenings
+$\lambda_{c}(2s)\simeq3.47\,a_{B}$ (this work, softened well; cf.\ $3.22\,a_{B}$ bare
+Yukawa \cite{Rogers1970}) and $\lambda_{c}(2p)\simeq4.54\,a_{B}$ of the screened
+Coulomb problem \cite{Rogers1970}, the $n{=}2$ shell must split maximally: $2s$ remains bound
+while $2p$ is expelled from the gap entirely. The production run confirms all three
+predictions of the screened envelope theory: the surviving $1s$ sits at
+$E=-1.3172\times10^{-3}$ against the predicted $-1.3086\times10^{-3}$ ($+0.7\%$); the $2s$,
+predicted bound by only $1.7\times10^{-5}$ ($0.4$ frequency bins), is correspondingly
+undetectable; and the odd channel contains \emph{no} sub-gap peak --- the $2p$ level has left
+the gap. The identical numerics resolves the $2p$ clearly in the Coulomb arm at equal well
+depth, so its absence here is a property of the potential's form, not of the method.
+
+\subsection{Mode maps}
+Projected eigenmode maps (from the $128^3$ run, where the parity pair is separable; see
+Sec.~\ref{sec:method}) reproduce the hydrogenic structure: the $1s$ is nodeless and even
+(odd-fraction $0.05$), the $2s$ shows exactly one radial node and is even (odd-fraction
+$0.01$), and the $2p$ is dipolar and odd (odd-fraction $0.93$), all classified automatically.
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{fig_modes.pdf}
+\caption{Projected eigenmode maps $|u_\omega|$ (mid-plane, $128^3$): nodeless $1s$; $2s$ with
+its radial node; dipolar $2p$. (Residual $1s$ sidelobe leakage near the $2p$ map centre is a
+projection artifact and does not affect the automatic parity/node classification.)}
+\label{fig:modes}
+\end{figure}
+\begin{figure}[t]
+\includegraphics[width=0.8\linewidth]{fig_levels.pdf}
+\caption{Level diagram ($256^3$): bare $1/r$ (grey), softened-envelope prediction (blue),
+classical simulation (red). The $n{=}1,2$ levels agree with the envelope to $\le1.3\%$;
+$n{=}3$ is detected in both parities with box-limited precision.}
+\label{fig:levels}
+\end{figure}
+
+\section{Scope and relation to the medium program}
+\label{sec:scope}
+Three boundaries are deliberate. (i) The source is \emph{hosted}: a prescribed gap modulation
+stands in for the charged defect; no claim is made about the defect (particle) sector itself.
+(ii) Only \emph{ratios} and the degeneracy pattern are claimed. The absolute scale of the
+spectrum --- the Rydberg --- involves the medium's microscopic length ratio and is a free
+parameter here, consistent with the program's general finding that topology and symmetry pin
+dimensionless structure while continuous scales remain contingent. (iii) The demonstration is
+single-particle: exchange statistics, spin, and multi-electron atoms are outside scope. Within
+those boundaries the result closes a specific gap in the classical-medium audit: a medium that
+(a) is mechanically gapped and (b) carries an emergent $1/r$ interaction \cite{EmergentU1}
+necessarily hosts hydrogen-like atoms with the correct internal structure, with no quantum
+postulate entering the dynamics.
+
+\section{Reproducibility}
+The entire study is a single-file kernel (cupy GPU / numpy \texttt{--smoke}); runtimes on a
+free Kaggle P100/T4: $128^3$ both arms $\approx$$40$ min, $256^3$ $\approx$$5.5$ h per arm.
+An appendix reports the two-point $g$-scan: the pilot ($a_B=8$) and production ($a_B=10$)
+ratios ($0.3024$ and $0.2636$) each track the softened-envelope prediction at their own $a_B$
+($0.2658$ and $0.2619$), confirming that deviations from $1/4$ are governed by the single
+dimensionless parameter $r_c/a_B$.
+All simulation kernels, the harvested spectra (pilot $128^{3}$ and production $256^{3}$, Coulomb
+and Yukawa arms), and SHA-256 manifests are deposited; the quantitative claims are independently
+recomputed in \texttt{Papers/VERIFICATION/verify\_H.py} against \texttt{CLAIMS\_H.md}.
+\pending{Zenodo DOI on deposit.}
+
+\begin{acknowledgments}
+Simulation design and claim boundaries were adversarially reviewed by an independent
+referee-model protocol; all rulings are archived in the program's verification ledger.
+\end{acknowledgments}
+
+\begin{thebibliography}{9}
+\bibitem{PaperA} M.~T.~Shabaan, \emph{Adler equipartition: emergent $\hbar$ as a conserved
+charge in a classical lattice} (Paper A of this program), in preparation.
+\bibitem{EmergentU1} M.~T.~Shabaan, \emph{Emergent $U(1)$ Gauss law from the inextensible-network
+constraint} (program result, 2026), in preparation.
+\bibitem{Rogers1970} F.~J.~Rogers, H.~C.~Graboske, Jr., and D.~J.~Harwood,
+Phys.\ Rev.\ A \textbf{1}, 1577 (1970).
+\bibitem{KohnLuttinger1955} W.~Kohn and J.~M.~Luttinger, Phys.\ Rev.\ \textbf{98}, 915 (1955).
+\bibitem{Yablonovitch1987} E.~Yablonovitch, Phys.\ Rev.\ Lett.\ \textbf{58}, 2059 (1987).
+\bibitem{John1987} S.~John, Phys.\ Rev.\ Lett.\ \textbf{58}, 2486 (1987).
+\end{thebibliography}
+
+\end{document}

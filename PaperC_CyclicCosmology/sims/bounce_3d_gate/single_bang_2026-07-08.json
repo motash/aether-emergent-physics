@@ -1,0 +1,60 @@
+{
+ "purpose": "single-bang limit: inward super-escape -> 1 bounce -> unbound expansion (bound kf=0.4 as control)",
+ "params": {
+  "N": 251,
+  "NB": 618,
+  "l0": 0.5,
+  "kappa": 2.0
+ },
+ "cells": [
+  {
+   "sigma_c": 2.0,
+   "ke_frac": 1.2,
+   "n_bounces": 3,
+   "snapped_frac": 0.254,
+   "rmin_bounce": [
+    0.521,
+    0.36,
+    0.295
+   ],
+   "a_min": 0.414,
+   "virial_end": 0.852,
+   "regime": "CYCLIC"
+  },
+  {
+   "sigma_c": Infinity,
+   "ke_frac": 1.2,
+   "n_bounces": 7,
+   "snapped_frac": 0.0,
+   "rmin_bounce": [
+    0.521,
+    0.36,
+    0.17,
+    0.249,
+    0.294,
+    0.265
+   ],
+   "a_min": 0.414,
+   "virial_end": 1.356,
+   "regime": "CYCLIC"
+  },
+  {
+   "sigma_c": 2.0,
+   "ke_frac": 0.4,
+   "n_bounces": 6,
+   "snapped_frac": 0.092,
+   "rmin_bounce": [
+    0.492,
+    0.422,
+    0.364,
+    0.311,
+    0.329,
+    0.347
+   ],
+   "a_min": 0.424,
+   "virial_end": 0.642,
+   "regime": "CYCLIC"
+  }
+ ],
+ "wall_s": 343.3
+}

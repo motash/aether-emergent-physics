@@ -1,0 +1,71 @@
+{
+ "instrument": "Maxwell-stress-tensor surface-integral force meter (T_ij = E_i E_j - 1/2 delta_ij E^2, eps0=1)",
+ "benchmark": "exact Coulomb F = q1 q2 / (4 pi d^2), incl. sign (like=repel, unlike=attract)",
+ "field": "exact analytic two-charge field on the bisecting plane (calibrates the stress integral)",
+ "rows": [
+  {
+   "q1": 1.0,
+   "q2": 1.0,
+   "d": 15.0,
+   "F_meter": 0.00035267771632850153,
+   "F_coulomb": 0.000353677651315323,
+   "rel_err_pct": 0.2827249567799195,
+   "sign_correct": true,
+   "kind": "like (repel)"
+  },
+  {
+   "q1": 1.0,
+   "q2": 1.0,
+   "d": 20.0,
+   "F_meter": 0.00019838082549946643,
+   "F_coulomb": 0.00019894367886486917,
+   "rel_err_pct": 0.2829209596476071,
+   "sign_correct": true,
+   "kind": "like (repel)"
+  },
+  {
+   "q1": 1.0,
+   "q2": 1.0,
+   "d": 30.0,
+   "F_meter": 8.816908236042412e-05,
+   "F_coulomb": 8.841941282883075e-05,
+   "rel_err_pct": 0.28311708978574956,
+   "sign_correct": true,
+   "kind": "like (repel)"
+  },
+  {
+   "q1": 1.0,
+   "q2": -1.0,
+   "d": 15.0,
+   "F_meter": -0.00035367691854742896,
+   "F_coulomb": -0.000353677651315323,
+   "rel_err_pct": 0.00020718524094649228,
+   "sign_correct": true,
+   "kind": "unlike (attract)"
+  },
+  {
+   "q1": 1.0,
+   "q2": -1.0,
+   "d": 20.0,
+   "F_meter": -0.00019894326611040884,
+   "F_coulomb": -0.00019894367886486917,
+   "rel_err_pct": 0.00020747302084974672,
+   "sign_correct": true,
+   "kind": "unlike (attract)"
+  },
+  {
+   "q1": 1.0,
+   "q2": -1.0,
+   "d": 30.0,
+   "F_meter": -8.841922912766202e-05,
+   "F_coulomb": -8.841941282883075e-05,
+   "rel_err_pct": 0.0002077611271786627,
+   "sign_correct": true,
+   "kind": "unlike (attract)"
+  }
+ ],
+ "worst_rel_err_pct": 0.28311708978574956,
+ "all_signs_correct": true,
+ "wall_s": 1.467599868774414,
+ "provenance": "force_meter.py, local CPU fp64"
+}

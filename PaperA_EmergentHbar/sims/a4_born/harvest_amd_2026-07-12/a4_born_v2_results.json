@@ -1,0 +1,108 @@
+{
+ "state": "schro_out/state_full.npz",
+ "it": 20000000,
+ "nrec": 400000,
+ "B": 10,
+ "Ns": 128,
+ "M": 32,
+ "hbar_eff_measured": 0.505447506904602,
+ "hbar_eff_spread": 0.008883273229002953,
+ "Ctilde_trace_abs(should~0)": 1.2040138699376257e-06,
+ "hbar_eff_over2_floor": 0.252723753452301,
+ "hbar_eff_definition": "<||sum_r[Q_r,P_r]||_F>_B / sqrt(Ns*M)  (Adler-Millard, conserved)",
+ "modes": {
+  "1": {
+   "empirical_commutator_c_m": 5.779996718047187e-05,
+   "floor_|c_m|/2": 2.8899983590235934e-05,
+   "min_uncertainty_product": 0.0013963779201731086,
+   "mean_uncertainty_product": 0.0014494004542939364,
+   "ratio_min_to_floor": 48.317602527805064,
+   "ratio_mean_to_floor": 50.15229333153071,
+   "OVERCLAIM_below_floor": false
+  },
+  "2": {
+   "empirical_commutator_c_m": 2.1023804947617464e-05,
+   "floor_|c_m|/2": 1.0511902473808732e-05,
+   "min_uncertainty_product": 0.001389990677125752,
+   "mean_uncertainty_product": 0.0014425779809243977,
+   "ratio_min_to_floor": 132.23017247249277,
+   "ratio_mean_to_floor": 137.2328162783758,
+   "OVERCLAIM_below_floor": false
+  },
+  "3": {
+   "empirical_commutator_c_m": 1.9148836145177484e-05,
+   "floor_|c_m|/2": 9.574418072588742e-06,
+   "min_uncertainty_product": 0.001371599966660142,
+   "mean_uncertainty_product": 0.001449216780019924,
+   "ratio_min_to_floor": 143.25674482368694,
+   "ratio_mean_to_floor": 151.36343212011872,
+   "OVERCLAIM_below_floor": false
+  },
+  "4": {
+   "empirical_commutator_c_m": 3.293553163530305e-05,
+   "floor_|c_m|/2": 1.6467765817651525e-05,
+   "min_uncertainty_product": 0.001351498649455607,
+   "mean_uncertainty_product": 0.0014503071433864534,
+   "ratio_min_to_floor": 82.06933863529672,
+   "ratio_mean_to_floor": 88.0694539530003,
+   "OVERCLAIM_below_floor": false
+  },
+  "5": {
+   "empirical_commutator_c_m": 3.73222392227035e-05,
+   "floor_|c_m|/2": 1.866111961135175e-05,
+   "min_uncertainty_product": 0.0013654247159138322,
+   "mean_uncertainty_product": 0.0014482023427262903,
+   "ratio_min_to_floor": 73.16949595474594,
+   "ratio_mean_to_floor": 77.60532984555407,
+   "OVERCLAIM_below_floor": false
+  },
+  "6": {
+   "empirical_commutator_c_m": 2.8466973162721843e-05,
+   "floor_|c_m|/2": 1.4233486581360921e-05,
+   "min_uncertainty_product": 0.0013931833673268557,
+   "mean_uncertainty_product": 0.0014505659230053425,
+   "ratio_min_to_floor": 97.88068154370984,
+   "ratio_mean_to_floor": 101.91219942588712,
+   "OVERCLAIM_below_floor": false
+  }
+ },
+ "A46": {
+  "1": {
+   "mean_cross_corr_pm_omega": 0.0008869501354638488,
+   "max_cross_corr_pm_omega": 0.0010046812240034342,
+   "incoherent": true,
+   "var(+w + -w)/[var(+w)+var(-w)]": 0.9908605535230381
+  },
+  "2": {
+   "mean_cross_corr_pm_omega": 8.77339223279705e-06,
+   "max_cross_corr_pm_omega": 2.0571384084178135e-05,
+   "incoherent": true,
+   "var(+w + -w)/[var(+w)+var(-w)]": 0.9967980753558241
+  },
+  "3": {
+   "mean_cross_corr_pm_omega": 7.7357624547858e-06,
+   "max_cross_corr_pm_omega": 1.854506990639493e-05,
+   "incoherent": true,
+   "var(+w + -w)/[var(+w)+var(-w)]": 0.997485460447187
+  },
+  "4": {
+   "mean_cross_corr_pm_omega": 1.192710028590227e-05,
+   "max_cross_corr_pm_omega": 2.31899248319678e-05,
+   "incoherent": true,
+   "var(+w + -w)/[var(+w)+var(-w)]": 1.0017965262027262
+  },
+  "5": {
+   "mean_cross_corr_pm_omega": 6.901908523104794e-06,
+   "max_cross_corr_pm_omega": 1.1509649993968196e-05,
+   "incoherent": true,
+   "var(+w + -w)/[var(+w)+var(-w)]": 0.9903567038841038
+  },
+  "6": {
+   "mean_cross_corr_pm_omega": 9.575644980941433e-06,
+   "max_cross_corr_pm_omega": 2.1678843040717766e-05,
+   "incoherent": true,
+   "var(+w + -w)/[var(+w)+var(-w)]": 1.0001138382109482
+  },
+  "_analytic": "temporal +/-omega counter-rotors: incoherent => Var(a_+w + a_-w) = Var(a_+w)+Var(a_-w); amplitude adds as sqrt(2) (Gemini 2026-07-12: spatial +/-m are conjugate/locked; only the temporal sectors are independent)."
+ }
+}

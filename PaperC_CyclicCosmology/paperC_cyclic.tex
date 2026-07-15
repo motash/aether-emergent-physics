@@ -1,0 +1,291 @@
+% Paper C — non-singular bounce + emergent thermalization in a constrained lattice.
+% REFRAMED 2026-07-12 (Gemini adjudication on the decisive N=3e4/1e4 data): the large-N run
+% KILLS sustained cyclicity — one non-singular bounce, then collapse energy irreversibly
+% thermalizes into microscopic modes (defect entropy), arresting cycling. "Cyclic" dropped.
+% All decisive numbers from Papers/PaperC_CyclicCosmology/sims/bounce_3d/harvest_amd_2026-07-12/
+% (hashed; DECISIVE_ANALYSIS_2026-07-12.json). Honesty bar: ANALOG cosmology, comparative tone.
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,hyperref}
+
+\begin{document}
+
+\title{Non-singular bounce and emergent thermalization in a collapsing constrained lattice:\\
+an emergent cube-root negative-pressure equation of state and defect-entropy arrest of cyclicity}
+
+\author{Mohamed~T.~Shabaan}
+\email{mohamed.shabaan@gmail.com}
+\thanks{ORCID: 0009-0000-9877-6795}
+\affiliation{Independent Researcher}
+
+\date{\today}
+
+\begin{abstract}
+We show that a self-gravitating lattice of masses connected by inextensible links (tension-only
+``strings'' with a hard contact floor $\ell_0$) produces a \emph{non-singular} cosmological bounce
+whose repulsion is measured rather than postulated, and we identify why the bounce does not repeat.
+The high-compression equation of state emerges from constraint saturation: the saturated network
+obeys an exact cube-root law,
+$p(\rho)=-(N_B/3N)(\kappa/\ell_{\rm rest})[(\rho/\rho_0)^{1/3}-(\rho/\rho_0)^{2/3}]$, with a
+parameter-free prefactor $N_B/3N$ (measured $0.9040$ vs.\ $0.9038$) and a geometric floor onset
+($\rho\simeq8.15$ vs.\ $(\ell_{\rm rest}/\ell_0)^{3}=8$), fitting the measured static curve at
+$R^{2}=1.00000$; a forced Chaplygin form $p=-A/\rho$ fits poorly ($R^{2}=0.77$--$0.86$,
+$A=0.12$--$0.13\neq\kappa\ell_0^{2}=0.5$). The tensile branch supplies $\rho+3p<0$ mechanically
+during expansion --- no modified action, no exotic field --- and drives recollapse; the bounce
+itself is the stiff, strongly positive contact pressure at the density floor. A decisive lossless
+$N=9939$ simulation (nine runs) bounces at $a_{\min}=0.475\pm0.0004$ (versus the geometric
+floor $\ell_0/\ell_{\rm rest}=0.5$) with peak density $\rho_{\rm bounce}=9.34\pm0.02\,\rho_0$; the
+apparent $17\%$ excess over the geometric $\rho_*=8$ is the algebraic $a^{-3}$ magnification of a
+mere $5\%$ penetration past the soft floor, $(0.5/0.475)^3\simeq1.16$. Crucially, extending the
+evolution to $t=300$ shows the cosmology is \emph{not} cyclic at this scale: the coherent collapse
+energy irreversibly thermalizes into microscopic lattice-wave and topological-defect modes
+--- the latter quenched at each rebound and counted by a discrete Burgers-circuit census
+($8377\pm2$ defects per bounce, an entropy jump $\Delta S=\Delta n_{\rm defect}\ln(2+\sqrt5)\simeq
+1.2\times10^{4}$) --- so the oscillation damps (turnaround amplitude $1.49\!\to\!0.60$ over $\sim3$
+rebounds) into a quasi-static thermalized state. This is a mechanical realization of the Tolman
+entropy obstruction: entropy production per bounce arrests the cycling that a small-$N$ pilot
+($N{=}251$, 15 bounces) exhibits only because it under-thermalizes. A homogeneous (FLRW)
+description is a fragile transient (duty cycle $1.5\%$), confined to the brief initial infall and
+destroyed by the bounce. This positive-pressure stiff repulsion is an effective stiff-matter bounce, not a
+formal relativistic energy-condition violation --- unlike recent non-singular bounces in modified
+gravity~\cite{chokyi2026,chokyiGB2026}, which source the bounce through null-energy-condition
+violation --- and we give falsifiable handles ($\dot G/G$ modulation, blue-tilted $n_T$).
+Framing throughout is that of analog cosmology: the lattice realizes the mechanism; it is not
+claimed to be the Universe.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+The generic fate of a contracting Friedmann universe in general relativity is a singularity; every
+non-singular alternative must supply a source of effective repulsion at high density. Modern
+non-singular bounces obtain the required null-energy-condition (NEC) violation from ekpyrotic
+scalar sectors~\cite{ijjas2022}, phantom scalar--Gauss--Bonnet couplings~\cite{chokyiGB2026}, or
+modified gravitational actions with exotic equations of state~\cite{chokyi2026}. In all of these
+the repulsion is bought with at least one postulated ingredient --- a modified action, an exotic
+field, or an assumed equation of state.
+
+This paper exhibits a fully mechanical system in which the analogous ingredients are not assumed
+but measured, and in which the fate of the bounce is decided by measured microphysics rather than
+by fiat. The system is a lattice of point masses (``balls'') connected by tension-only links
+(``strings'') that cannot be compressed below a contact separation $\ell_0$ --- the constrained
+Cosserat medium studied in a companion program. In direct analogy with the core bounce of a
+supernova, a sub-escape self-gravitating cloud expands, turns around, collapses, and rebounds
+elastically at the compaction floor where the equation of state stiffens. The three claims of this
+paper are:
+(i) the high-compression equation of state of the constraint network is an exact cube-root law
+\emph{derived} from link stiffness and spacing rather than postulated;
+(ii) the resulting collapse produces a \emph{single} non-singular bounce, with the bounce density
+set by the compaction floor; and
+(iii) the coherent collapse energy irreversibly thermalizes at the rebound --- partly into
+dislocation-type topological defects of the intact constraint network (Kibble--Zurek-type creation
+without any bond failure, counted by a discrete Burgers-circuit census) and partly into an
+incoherent lattice-wave bath --- and this entropy production \emph{arrests} the cycling, a
+mechanical realization of the Tolman obstruction~\cite{tolman,ijjas2022}. The medium regenerates a
+matter content at the bang and keeps an explicit entropy ledger, but it does not perpetually cycle.
+
+\section{The medium and its effective cosmology}
+\label{sec:medium}
+Balls of mass $m$ occupy the sites of a lattice of spacing $\ell_{\rm rest}$; nearest neighbours
+are joined by strings that pull with tension $\kappa(d-\ell_{\rm rest})$ when stretched
+($d>\ell_{\rm rest}$) and carry no force when slack. The strings are the virtual constraint forces
+of an intact network: they do not break, the tether topology is permanent, and the medium is
+lossless. (A brittle Hookean variant in which links fail permanently above a tension threshold
+$\sigma_c$ is simulated separately as a control; Sec.~\ref{sec:brittle}.) Any pair of balls closer
+than $\ell_0$ repels with a stiff contact force (the balls themselves; this floor never fails).
+Gravity acts between all pairs through the effective Newtonian kernel of the medium's monopole
+channel (measured prefactor $0.994\pm0.006$ of the Bjerknes form in the companion gravity
+study~\cite{paperG}), softened at $\epsilon=0.2\,\ell_0$. The scale factor is defined operationally
+from the root-mean-square cluster radius, $a(t)=\langle r^2\rangle^{1/2}/\langle r^2\rangle_0^{1/2}$,
+so that $\rho/\rho_0=a^{-3}$.
+
+\emph{Emergent cube-root equation of state.} Near compaction the network's resistance is dominated
+by bond tension working against the contact floor. The pressure of the saturated constraint
+network is not a Chaplygin inverse-density form but an \emph{exact cube-root law},
+\begin{equation}
+p(\rho) = -\frac{N_B}{3N}\,\frac{\kappa}{\ell_{\rm rest}}
+\left[\left(\frac{\rho}{\rho_0}\right)^{1/3}-\left(\frac{\rho}{\rho_0}\right)^{2/3}\right],
+\label{eq:cuberoot}
+\end{equation}
+with $\rho_0$ the rest-lattice density and a parameter-free prefactor $N_B/3N$ set by the
+bond-to-site ratio. A crush run ($N{=}2007$, $N_B{=}5442$) confirms this at high precision: the law
+fits the measured static $p(\rho)$ curve at $R^{2}=1.00000$, the measured prefactor is $0.9040$
+against $N_B/3N=0.9038$, and the floor onset sits at $\rho\simeq8.15$ against the geometric
+prediction $(\ell_{\rm rest}/\ell_0)^{3}=8$. A forced Chaplygin fit $p=-A/\rho$ is poor
+($R^{2}=0.77$--$0.86$) and returns $A=0.12$--$0.13$, inconsistent with the microphysical
+$\kappa\ell_0^{2}=0.5$. In the decisive dynamical runs the measured pressure keeps the sign
+structure this law demands: the virial pressure $p=p_{\rm contact}-p_{\rm bond}$ is \emph{negative}
+during the low-density expansion phase (the tensile branch, $\rho+3p<0$) and turns strongly
+\emph{positive} at the high-density bounce (the stiff contact wall).
+
+\emph{Bounce density.} Collapse halts when the mean separation reaches the floor; for occupation
+fraction near unity this predicts a maximum density $\rho_*\simeq m/\ell_0^{3}$ and a minimum scale
+factor $a_{\min}\simeq \ell_0/\ell_{\rm rest}$. The decisive $N=9939$ runs (nine
+independent realizations; see Sec.~\ref{sec:decisive}) bounce at $a_{\min}=0.475\pm0.0004$, within
+$5\%$ of the geometric floor $\ell_0/\ell_{\rm rest}=0.5$, with the single-closest-pair distance
+driven to the contact scale. The peak density is $\rho_{\rm bounce}=9.34\pm0.02\,\rho_0$; its $17\%$
+excess over the geometric $\rho_*=8$ is not a failure of the floor mechanism but the algebraic
+$a^{-3}$ magnification of the $5\%$ floor penetration, $(0.5/0.475)^{3}\simeq1.16$. Density
+observables are thus highly sensitive to minor penetrations of the soft-repeller floor, while the
+kinematic floor $a_{\min}$ is pinned near its geometric value.
+
+\emph{Matter creation and thermalization at the bang.} Because the network never breaks, matter
+regeneration is not bond failure but a defect quench: the violent rebound rewires which balls are
+geometric neighbours while the tether graph stays fixed, freezing in dislocation-type frustration
+lines of the intact constraint network. These are counted by a discrete Burgers-circuit census ---
+loop-closure failure of the lattice plaquette circuits in the current configuration --- the
+mechanical analogue of Kibble--Zurek defect counting~\cite{kibble}. The decisive runs create
+$8377\pm2$ such defects per bounce (reproducible to $0.02\%$ across seeds), each carrying locked
+elastic energy (the continuous, mass-like part) and an exactly computable configurational entropy
+$s_d=\ln(2+\sqrt5)$ per site (kink transfer matrix; companion derivation~\cite{htheorem130}), for a
+total entropy jump $\Delta S=\Delta n_{\rm defect}\,\ln(2+\sqrt5)\simeq1.2\times10^{4}$ per bounce.
+This irreversible conversion of coherent flow into microscopic defect and lattice-wave energy is
+what damps the bounce, as we now show.
+
+\section{Decisive simulation: one bounce, then thermalization}
+\label{sec:decisive}
+\begin{figure}[t]\includegraphics[width=\columnwidth]{figC_dynamics.pdf}
+\caption{\label{fig:dyn}(a)~Scale factor $a(t)$ of the $N=9939$ tail run: one deep non-singular
+bounce followed by \emph{damped} oscillation, with turnaround maxima ($1.49\to0.87\to0.65\to0.61\to
+0.60$; red triangles) and bounce minima ($0.47\to0.54\to0.59\to0.60$; green) relaxing to a
+quasi-static thermalized state $a\simeq0.60$. (b)~Topological-defect (Burgers-circuit) census in a
+decisive $N=9939$ run: the coherent collapse energy is quenched into $\sim8.4\times10^{3}$
+defects at the bounce.}\end{figure}
+A decisive lossless run ($N=9939$ balls, $N_B=28\,134$ bonds, leapfrog with final step
+$\Delta t=10^{-3}$, energy books closed to $\sim1.35\times10^{-3}$) was executed in nine realizations
+(three seeds $\times$ three perturbation arms: unperturbed, low-frequency, and band-edge) to
+$t=90$, and a representative $N=9939$ realization was continued to $t=300$ to resolve the
+long-time fate. Started in a sub-escape Hubble flow, the cluster decelerates, turns around,
+collapses, and rebounds non-singularly at $a_{\min}=0.475$ (Sec.~\ref{sec:medium}).
+
+The long run settles the question of cyclicity (Fig.~\ref{fig:dyn}). The sequence of turnaround maxima is
+$a_{\max}:1.49\to0.87\to0.65\to0.61\to0.60\to\cdots$ and of bounce minima
+$a_{\min}:0.47\to0.54\to0.59\to0.60\to\cdots$: the oscillation amplitude decays to zero over
+$\sim3$ rebounds, and the system relaxes to a quasi-static thermalized state at $a\simeq0.60$. The
+cosmology therefore executes \emph{one} well-defined non-singular bounce and then damps; it does
+\emph{not} sustain limit-cycle oscillation. The mechanism is the entropy production of
+Sec.~\ref{sec:medium}: each rebound irreversibly transfers macroscopic collapse energy into the
+microscopic defect and lattice-wave bath, so there is no coherent kinetic energy left to power a
+subsequent full cycle. A small-$N$ pilot ($N=251$) shows $15$ consecutive bounces in $t=60$ natural
+units with the deepest collapse reaching $a_{\min}=0.444$; this apparent cycling is a finite-size
+artifact of under-thermalization --- too few microscopic modes to absorb the collapse energy in one
+rebound --- and it disappears at decisive fidelity. We report the pilot only to make this
+scale-dependence explicit.
+
+\subsection{Brittle-variant control}
+\label{sec:brittle}
+Before the constraint-force ontology of the companion program was fixed, a brittle variant ---
+Hookean links that fail permanently above a tension threshold $\sigma_c$ --- was simulated as a
+candidate matter-creation mechanism. It is reported here as a \emph{control}, not as physics. At
+pilot scale ($N{=}251$, $\sigma_c/\kappa\ell_{\rm rest}=1$) the multi-bounce behaviour survives with
+$16\%$ of links snapping, predominantly during the violent rebound; at weak link strength
+($\sigma_c/\kappa\ell_{\rm rest}=0.35$) the first rebound shreds the network ($616/618$ links) --- a
+sharp phase line in the $(\sigma_c/\kappa,\,{\rm KE}/|{\rm PE}|)$ plane separating bouncing from
+single-bang (snap-shredded) fates. At decisive fidelity ($N{=}3\times10^{4}$, same
+$\sigma_c/\kappa\ell_{\rm rest}=1$) the deeper gravitational well carries the variant across that
+line: the first rebound triggers a razor-sharp snap avalanche --- $87\%$ of the $86\,610$ links
+sever within about one dynamical time of the bounce, $98\%$ by early re-expansion --- and the
+cluster expands monotonically thereafter. Under the constraint-force ontology the strings are
+virtual and unbreakable, so this variant is \emph{rejected as non-physical}; it survives only as a
+control demonstrating the criticality of the tensile network, and a fortiori that the non-singular
+bounce never depended on link failure.
+
+\subsection{When is the lattice universe FLRW? A fragile transient}
+\label{sec:hubble}
+A Friedmann description presumes a homologous flow, $v_r=H(t)\,r$ --- Hubble's law --- so we treat
+homology as a \emph{measured} property. It is rarely realized. Pre-registering an FLRW window
+($R^{2}\geq0.9$ for the bulk homology fit, $r<2R_{1/2}$), we find the flow spends only $1.5\%$ of
+the evolution inside it: the initial infall is briefly homologous, but the elastic ring-down after
+turnaround scrambles the velocity field (mixed infall/outflow), and the bounce destroys homology
+entirely. Homogeneous cosmology is thus a \emph{fragile transient} confined to the initial infall,
+not the ruling macroscopic regime; the bang does not restore $v\propto r$. We extract the Hubble
+history $H(t)$ --- expansion, $H{=}0$ turnaround, contraction, bounce --- from the same fits, and
+apply the dual Friedmann closure (below) only within the sparse window, reporting it as a
+conditional check rather than a description of the bulk dynamics. Photon propagation (the
+observational redshift--distance law) is deliberately out of scope; the claims here concern
+matter-flow kinematics.
+
+\subsection{Relation to the standard Friedmann model}
+\label{sec:friedmann}
+The bound, sub-escape cluster illustrates an analogy with a closed ($k=+1$) Friedmann universe: it
+reproduces the $k=+1$ fate --- expansion, turnaround, and recollapse --- but the contact floor
+replaces the singular Big Crunch with a non-singular bounce. The bounce is produced by the stiff,
+strongly positive contact pressure at the density floor --- the supernova-core mechanism --- in a
+regime where the homogeneous description has anyway broken down (the bounce lies far outside the
+FLRW window of Sec.~\ref{sec:hubble}); the measured cube-root tensile branch, Eq.~(\ref{eq:cuberoot}),
+instead governs the expansion phase, where it supplies $\rho+3p<0$. The effective Newtonian constant
+governing the analogue dynamics is $G_{\rm eff}=0.994\,G$ from the companion gravity
+study~\cite{paperG}, and the dual Friedmann closure (the $H^{2}$ and $\ddot a/a$ equations) is
+checked from independently measured $a(t)$, $\rho(a)$ and $p(a)$ \emph{only within} the sparse FLRW
+window. We stress that this illustrates an analogy, not an equivalence: no claim of dynamical
+equivalence to general relativity is made, and the homogeneous description applies to a small
+fraction of the evolution.
+
+\section{Correspondence with the $f(R,T)$ bounce}
+\label{sec:corr}
+The closest relative of our scenario is the recent non-singular bounce of Chokyi, Tawfik and
+Chattopadhyay~\cite{chokyi2026}: in Myrzakulov-type $f(R,T)=R+\alpha T+\beta T^{2}$ gravity with a
+Chaplygin-gas equation of state, a negative quadratic trace coupling $\beta<0$ violates the NEC at
+high densities \emph{without exotic matter fields}, producing a bounce above a critical density and
+a late-time de Sitter attractor; both the modified action and the Chaplygin gas are assumed there.
+The mapping is stated comparatively, not as a superiority claim. Both scenarios avoid the
+singularity without exotic matter fields but by different routes: there, NEC-violating repulsion
+arises geometrically through $\beta T^{2}$ at high density; here, the bounce is an effective
+stiff-matter wall --- the stiff, strongly positive contact pressure of the saturated network at the
+floor, not an energy-condition violation --- while the negative-pressure tensile branch of
+our measured equation of state operates at low density, during expansion. The equations of state
+differ in functional form: Ref.~\cite{chokyi2026} assumes a Chaplygin gas $p=-A/\rho$ that stays
+negative at high density, whereas our derived cube-root law, Eq.~(\ref{eq:cuberoot}), is negative on
+the low-density tensile branch and hands over to the positive contact wall at the floor.
+Notably, both models are \emph{single-bounce}: the $f(R,T)$ model settles onto a de Sitter attractor
+($w_{\rm eff}\to-1$), while the lattice, having irreversibly thermalized its collapse energy into
+microscopic modes, damps to a quasi-static state (Sec.~\ref{sec:decisive}). In neither case does the
+system perpetually cycle --- for the lattice this is a measured consequence of entropy production,
+the mechanical face of the Tolman obstruction.
+
+\section{Thermalization, entropy, and the arrow of time}
+The energy narrative is loss-free: at each bang the coherent collapse flow is converted into
+quenched topological defects (matter: quantized identity in the circuit census, continuous mass in
+the locked elastic energy) plus an incoherent lattice-wave bath --- the medium's own radiation ---
+with the total conserved to high precision (energy books closed to $1.35\times10^{-3}$); nothing is dissipated
+to an environment. The arrow of time is supplied not by loss but by a coarse-grained H-theorem for
+the conservative lattice, derived in a companion note~\cite{htheorem130}: the wave entropy grows
+monotonically (Rayleigh--Jeans relaxation) and the configurational entropy jumps by
+$\Delta S=\Delta n_{\rm defect}\ln(2+\sqrt5)$ at the defect burst. It is precisely this monotone
+entropy growth that arrests cyclicity: with the coherent collapse energy irreversibly spread over
+$\sim10^{4}$ microscopic defect degrees of freedom and the lattice-wave bath, the oscillation damps
+to the quasi-static thermalized state observed in Sec.~\ref{sec:decisive}. The lattice thus answers
+the classic Tolman objection to cyclic cosmologies mechanically --- not by evading entropy growth,
+but by exhibiting it as the physical reason a single clean bounce does not become an endless cycle.
+
+\section{Falsifiable handles and honest scope}
+Any medium of this class inherits testable consequences: a bounded modulation of the effective
+Newton constant ($\dot G/G$ tied to the collapse phase, constrained by lunar-laser bounds), a
+blue-tilted primordial tensor spectrum from the bounce, and the defect-regeneration signature. We
+emphasize the scope: this is an analog cosmology --- a coarse-grained FLRW patch of a mechanical
+lattice, realized only as a fragile transient --- not a claim that the Universe is such a lattice.
+The pressures on both branches (the negative tensile stress during expansion and the stiff,
+strongly positive contact pressure at the bounce) are the \emph{measured} link/contact stress of the
+simulation, not inserted terms. We stress the interpretation: the bounce is an effective
+stiff-matter repulsion (a mechanical hard-core, positive-pressure stiff equation of state), not a
+formal relativistic energy-condition violation; $\rho+3p<0$ on the tensile branch is the
+strong-energy-condition combination entering the Newtonian-limit acceleration source, and no formal
+null- or strong-energy-condition violation is claimed for this non-relativistic medium.
+
+\emph{Data and code availability.} All simulation scripts and their outputs live under
+\texttt{sims/} in the paper repository with SHA-256 manifests. The decisive results quoted here are
+from \texttt{sims/bounce\_3d/}\allowbreak\texttt{harvest\_amd\_2026-07-12/} (nine-run $N=9939$
+matrix + $N=9939$ $t=300$ tail; analysis in \texttt{DECISIVE\_ANALYSIS\_2026-07-12.json}); the
+crush run confirming Eq.~(\ref{eq:cuberoot}) and the brittle-variant control records are indexed
+there by location.
+
+\begin{thebibliography}{9}
+\bibitem{chokyi2026} K.~K. Chokyi, A.~N. Tawfik, and S. Chattopadhyay, arXiv:2604.21415 [gr-qc] (2026).
+\bibitem{ijjas2022} A. Ijjas and P.~J. Steinhardt, Phys. Lett. B \textbf{824}, 136823 (2022).
+\bibitem{chokyiGB2026} K.~K. Chokyi and S. Chattopadhyay, Eur. Phys. J. C \textbf{86}, 231 (2026).
+\bibitem{paperG} M.~T. Shabaan, \emph{Why Kelvin--Bjerknes gravity fails without a clock}, companion paper (2026).
+\bibitem{htheorem130} M.~T. Shabaan, \emph{A coarse-grained H-theorem for the lossless constrained lattice}, companion derivation note (2026).
+\bibitem{tolman} R.~C. Tolman, \emph{Relativity, Thermodynamics and Cosmology} (Clarendon, Oxford, 1934).
+\bibitem{kibble} T.~W.~B. Kibble, J. Phys. A \textbf{9}, 1387 (1976); W.~H. Zurek, Nature \textbf{317}, 505 (1985).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,25 @@
+{
+  "study": "Richardson 3-resolution test of the acoustic trapped-surface threshold v0* (Gemini BH pass-2: real physics vs numerical Rusanov viscosity)",
+  "date": "2026-07-14",
+  "engine": "bh_sweep_kernel.py (Rusanov 1st-order), cupy on Kaggle P100",
+  "setup": "alpha=0.6, geometry (r0shell,wsh,sponge) scaled proportional to L, tmax=40 fixed (physical)",
+  "resolutions_L": [128, 192, 256],
+  "v0star_coarse_dv0.05": {"128": 0.525, "192": 0.425, "256": 0.475},
+  "v0star_fine_dv0.025":  {"128": 0.512, "192": 0.438, "256": 0.463},
+  "finding_trapped_surface": {
+    "verdict": "RESOLUTION-ROBUST (defensible)",
+    "detail": "v0* stays finite and O(0.45-0.51) at all three resolutions; does NOT collapse toward 0 under refinement. Converges from above (0.512 -> ~0.46) as L increases = signature of vanishing 1st-order numerical dissipation (coarse-grid viscosity makes trapping harder -> higher threshold; refinement removes it). Two finest resolutions agree to within one scan step (0.44-0.46).",
+    "caveat": "Non-monotonic in dx (L=192 slightly below L=256), so a clean power-law Richardson extrapolation is not possible with 3 points; claim is 'finite + resolution-robust + leveling off', not a converged numeric value. A MUSCL solver (Gemini's suggestion) would give a converged v0*, but the artifact objection is already answered."
+  },
+  "finding_bounce": {
+    "verdict": "CORRECTED (my earlier 'drop the bounce' was an overstatement) -- FLAGSHIP bounce ROBUST; only the SUB-THRESHOLD 'regular bounce' was a coarse-grid artifact",
+    "detail": "The near-threshold (v0=0.40-0.55) bounce flip (True@L128 -> False@L256) is confined to weak drive; it fails on the REVERSAL condition (rho_peak actually LOWEST at L256, 2.4-3.7), i.e. the weak implosion STALLS, not blows up. The FLAGSHIP bounce (v0=1.5,2.5) is bounce=True at ALL of L=128,192,256 (existing 3D prod: v0=2.5 L256 rho_peak=9.41 bounce=True). So the headline non-singular bounce STANDS; only the manuscript's 'below threshold the medium still bounces' (sub-threshold regular bounce) was wrong.",
+    "confirmed_by": "1D spherical continuum solver (data/spherical_1d_2026-07-14/, Rusanov+MUSCL, N up to 4096): flagship bounce=True both schemes; sub-threshold reversal=False everywhere (dissipative stalling); v0*=0.412 scheme- AND resolution-independent; trapped-surface-formation decoupled from bounce.",
+    "gemini_ruling_2026-07-14": "(A)(B) flagship/grid bounce stands (strengthened: tau_trap RISES with resolution 11->23 => dissipation was ERODING the surface). (C) sub-threshold 'bounce' = coarse-grid artifact -> re-characterize as dissipative stalling / asymptotic acoustic stagnation. v0* intact (report continuum estimate). Do NOT run L=384 Rusanov; the 1D + MUSCL cross-check was the decisive test."
+  },
+  "action": "DONE 2026-07-14: paperBH.tex updated (intro threshold, fig:thr caption, threshold body, + new 'Resolution robustness' paragraph); PDF rebuilt clean (3pp). NOTE: distinct from Paper-C cosmological bounce (bounce_3d engine) -- do not conflate.",
+  "data_provenance": {
+    "coarse_full_pointfiles": "LOST (kernel re-push overwrote v2 output before full download; summary values retained above)",
+    "fine_full_pointfiles": "data/richardson_fine_2026-07-14/bh_richardson_fine_out/pt_L*_v*.json (archived)"
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "experiment": "half-wave dipole R_rad/Z0 + resonance shortening (D2/D3)",
+ "engine": "antenna_dipole_queued.run (3D Yee thin-wire PEC dipole, phasor Z_in, far-shell P)",
+ "N": 176,
+ "lam": 36,
+ "facs": [
+  0.82,
+  0.86,
+  0.9,
+  0.93,
+  0.96,
+  1.0
+ ],
+ "rows": [
+  {
+   "wfac": 0.82,
+   "R_over_Z0": 0.20499854033371787,
+   "X_over_Z0": -0.01410409932830975,
+   "P": 0.018877454846053725,
+   "I0": 0.8874992885880181
+  },
+  {
+   "wfac": 0.86,
+   "R_over_Z0": 0.2571944773871228,
+   "X_over_Z0": 0.08255863882165895,
+   "P": 0.021285868512194474,
+   "I0": 0.9627162299050618
+  },
+  {
+   "wfac": 0.9,
+   "R_over_Z0": 0.3000025040303123,
+   "X_over_Z0": 0.12635819381209332,
+   "P": 0.02242207818630968,
+   "I0": 1.1233474356509479
+  },
+  {
+   "wfac": 0.93,
+   "R_over_Z0": 0.3007533227737712,
+   "X_over_Z0": 0.16089993812731912,
+   "P": 0.022570587417011928,
+   "I0": 1.1749645083215756
+  },
+  {
+   "wfac": 0.96,
+   "R_over_Z0": 0.29095143952174385,
+   "X_over_Z0": 0.22270319525837187,
+   "P": 0.022451266390293382,
+   "I0": 1.137496708300971
+  },
+  {
+   "wfac": 1.0,
+   "R_over_Z0": 0.3219987955317588,
+   "X_over_Z0": 0.34721200698829646,
+   "P": 0.022609305572777155,
+   "I0": 1.0525197531176944
+  }
+ ],
+ "resonance_wfac": 0.82,
+ "R_rad_over_Z0_at_resonance": 0.20499854033371787,
+ "X_over_Z0_at_resonance": -0.01410409932830975,
+ "target_R_rad_over_Z0": 0.194,
+ "resonance_at_grid_edge": true,
+ "wall_s": 692.0220975875854,
+ "resolution_note": "reduced-resolution run; see convergence note in report",
+ "provenance": "antenna_dipole.py (imports antenna_dipole_queued), local CPU fp64"
+}

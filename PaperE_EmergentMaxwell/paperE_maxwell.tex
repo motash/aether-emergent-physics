@@ -1,0 +1,274 @@
+% Paper E — Emergent Maxwell from the inextensible constraint network (pillar 1, PRIORITY 1).
+% Assembled 2026-07-12 from the emergent-EM sub-program (stages i+ii+iii, o3 sign-offs
+% L230/L236-L237/L242-L243). All numbers from sim/emergent_em/stage*_*.json (hashed).
+% Honesty bar (reframed 2026-07-14, Gemini-approved): the kinematic emergent-U(1) STRUCTURE
+% (Gauss law, pinch point, screening, degenerate transverse doublet) is Gaussian-EXACT (Stage III,
+% headline). The emergent-Coulomb 1/R charge MAGNITUDE (Stage II, mu~0.35) is PROVISIONAL/under-test:
+% the shell-averaged 1/R fit currently sits at/below the sampling noise (R^2~0.009); a higher-S/N
+% run (L>=256, deep time-average) is underway to test it against a rigorous R^2 threshold before it
+% is claimed. U(1)==EM rests on the little-group argument; matter coupling / charge spectrum /
+% coupling VALUES are a stated scope boundary.
+\documentclass[aps,pre,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,hyperref}
+
+\begin{document}
+
+\title{Emergent Maxwell electrodynamics from an inextensible constraint network:\\
+Gauss law, pinch points, and entropic Coulomb charges without a gauge postulate}
+
+\author{Mohamed~T.~Shabaan}
+\email{mohamed.shabaan@gmail.com}
+\thanks{ORCID: 0009-0000-9877-6795}
+\affiliation{Independent Researcher}
+\date{\today}
+
+\begin{abstract}
+We show that a classical lattice of masses connected by inextensible strings --- a constrained
+Cosserat network with no postulated gauge structure --- carries an emergent $U(1)$ gauge sector as
+an exact consequence of its defining mechanical constraint. Inextensibility makes each bond tension
+a Lagrange multiplier, and force balance on the constraint manifold enforces the lattice Gauss law
+$\nabla\!\cdot\!\mathbf{T}=0$ exactly, node by node. Our central result is mathematically airtight:
+the regularized ball-and-string medium --- a stiff-spring lattice
+($k_{\parallel}\!\gg\!k_{\perp}$) --- realizes this structure exactly at the Gaussian level. It
+carries a divergence-free dynamical tension field whose transverse correlator is the flat
+``pinch-point'' projector $\langle T_aT_b\rangle\propto(\delta_{ab}-\hat q_a\hat q_b)$, a Yukawa
+screening length $\xi=a\sqrt{k_{\parallel}/k_{\perp}}$ that diverges in the constraint limit (so the
+unscreened electrodynamic limit is the inextensible medium itself), and a linearly dispersing,
+exactly degenerate transverse doublet. Adding face-diagonal bonds isotropizes the transverse
+(photon) speed from $17.3$-fold anisotropy to below $10^{-3}$ while both gapless transverse branches
+remain exactly degenerate --- the little-group content of a massless vector field, on which the
+Maxwell-photon identification rests. A $CP^{1}$ system with an \emph{imposed} Maxwell term
+independently validates the estimators: monopole-pair energies match the analytic Coulomb form to
+$\le1.5\times10^{-3}$ over $R=6$--$40$. The remaining link in the chain --- that defects of the
+intact network are $\pm$ Coulomb charges bound by an \emph{entropic} $1/R$ law --- is reported as
+\emph{provisional}: in a close-packed cubic-dimer proxy the shell-averaged $1/R$ signal currently
+sits at or below the sampling noise ($R^{2}\approx0.009$), yielding only a tentative coefficient
+($\mu\approx0.35$), and a higher signal-to-noise determination ($L\ge256$, deep time-averaging) is
+underway to test it against a rigorous threshold before the charge sector is claimed. Matter
+coupling, the charge spectrum, quantization of the coupling, and any electroweak embedding are
+outside the mechanism and are stated as a scope boundary, not derived.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Gauge structure is usually an input. In lattice models of emergent electrodynamics --- spin ice
+and dimer ``Coulomb phases''~\cite{huse2003,isakov2004,henley2010}, magnetic monopole
+excitations~\cite{castelnovo2008}, and emergent-light constructions~\cite{wen2003} --- a local
+constraint on a microscopic degree of freedom plays the role of Gauss's law, and the gauge field,
+photon, and Coulomb interaction emerge from entropy rather than postulate. This paper makes a
+mechanical claim of the same type, but for a medium whose constraint is not chosen for the
+purpose: a lattice of point masses joined by \emph{inextensible strings} --- the constrained
+Cosserat medium of a broader classical-medium program --- already contains, in its defining
+constraint, the complete kinematic content of source-free Maxwell electrodynamics. The chain
+\begin{equation}
+\text{inextensibility}\;\Rightarrow\;\nabla\!\cdot\!\mathbf{T}=0\;\Rightarrow\;
+\text{Maxwell term}\;\Rightarrow\;\text{photon}+\text{Coulomb charges}
+\label{eq:chain}
+\end{equation}
+is derived in Sec.~\ref{sec:derivation}. Its kinematic core --- Gauss law, transverse gauge field,
+and photon --- is established \emph{exactly} in the mechanical medium itself
+(Sec.~\ref{sec:stage3}), which we present first as the headline result, followed by the
+isotropy/photon-count analysis (Sec.~\ref{sec:stage4}) and an imposed-Maxwell instrument validation
+(Sec.~\ref{sec:stage1}). The final link --- that network defects are entropic Coulomb charges of a
+definite magnitude --- is presented separately and \emph{provisionally} (Sec.~\ref{sec:stage2}),
+pending a higher signal-to-noise test. Throughout, the claim is emergence of a $U(1)$ gauge sector
+from classical mechanics; what the mechanism does \emph{not} supply is stated explicitly in
+Sec.~\ref{sec:scope}.
+
+\section{From inextensibility to Maxwell}
+\label{sec:derivation}
+\emph{Gauss law.} Balls of mass $m$ occupy nodes of a lattice; nearest neighbours are joined by
+strings of fixed length (tension-only constraint forces of an intact network). For displacements
+$u_{i}$ about the ideal positions, inextensibility of bond $b=\langle ij\rangle$ with direction
+$\hat b$ is the longitudinal constraint $\hat b\cdot(u_{j}-u_{i})=0$. Regularize it as a stiff
+longitudinal spring $k_{\parallel}\to\infty$ (with soft transverse stiffness $k_{\perp}\ge0$):
+\begin{equation}
+E=\sum_{\langle ij\rangle}\Big[\tfrac{k_{\parallel}}{2}\,(\hat b\cdot\delta u)^{2}
++\tfrac{k_{\perp}}{2}\,|P_{\perp}\delta u|^{2}\Big],\qquad P_{\perp}=1-\hat b\hat b.
+\label{eq:stiffspring}
+\end{equation}
+In the constraint limit the longitudinal restoring force becomes the Lagrange multiplier of the
+constraint --- the bond \emph{tension} $T_{b}$ --- and force balance at every node reads
+\begin{equation}
+\sum_{b\ni i}T_{b}\,\hat b = 0 \quad\Longleftrightarrow\quad (\nabla\!\cdot\!\mathbf{T})_{i}=0 .
+\label{eq:gauss}
+\end{equation}
+Equation~(\ref{eq:gauss}) is exact on the constraint manifold: the lattice divergence of the
+tension field vanishes identically, node by node. This is Gauss's law for an emergent electric
+flux, enforced not statistically but by the constraint algebra itself.
+
+\emph{Maxwell term.} The medium explores the divergence-free manifold thermally. Coarse-graining
+\`a la Henley~\cite{henley2010}: the number of microstates consistent with a smooth coarse-grained
+flux $\mathbf{T}(\mathbf{r})$ is maximal at $\mathbf{T}=0$ and generically quadratic around it, so
+the effective weight is
+\begin{equation}
+P[\mathbf{T}]\propto\exp\!\Big(-\tfrac{K}{2k_{\rm B}T_{\rm th}}\!\int\! d^{3}r\,|\mathbf{T}|^{2}\Big),
+\qquad \nabla\!\cdot\!\mathbf{T}=0,
+\label{eq:maxwell}
+\end{equation}
+an entropic Maxwell (electric) energy with stiffness $K$ set by the microscopic network, not
+postulated. Three consequences follow, and each is examined below:
+(a)~\emph{Pinch points}: the flux correlator is the transverse projector,
+$\langle T_{a}(\mathbf q)T_{b}(-\mathbf q)\rangle=(1/K)(\delta_{ab}-\hat q_{a}\hat q_{b})$ ---
+\emph{flat} in $|\mathbf q|$ but direction-singular at $\mathbf q\to0$;
+(b)~\emph{Coulomb charges}: a defect that violates Eq.~(\ref{eq:gauss}) locally (a broken-bond
+endpoint; a monomer in dimer language) is a $\pm$ source of $\mathbf{T}$, and the entropic cost of
+two defects at separation $R$ is the Coulomb form $V(R)=q^{2}/(4\pi K R)$, i.e.\ an attractive
+$F(R)=-\mu k_{\rm B}T_{\rm th}/R$ whose proportionality to temperature marks it as entropic;
+(c)~\emph{Photon}: on the constraint manifold the dynamical gapless sector is the two degenerate
+transverse branches with $\omega=c|\mathbf q|$ --- precisely the polarization count and algebra
+(little-group content) of a massless vector field. At finite constraint stiffness the Gauss law is
+softened and the Coulomb interaction is Yukawa-screened with
+\begin{equation}
+\xi=a\sqrt{k_{\parallel}/k_{\perp}},
+\label{eq:screening}
+\end{equation}
+so the strict-constraint medium ($k_{\parallel}\to\infty$) is the unscreened electrodynamic limit.
+
+\section{The mechanical medium itself: exact emergent $U(1)$}
+\label{sec:stage3}
+Our central, mathematically airtight result treats the actual ball-and-string network,
+Eq.~(\ref{eq:stiffspring}), without approximation. The stiff-spring energy is quadratic, so every
+thermal observable is \emph{exact} (no Monte Carlo error): the dynamical matrix is diagonal in the
+axial-bond basis and the tension correlators follow in closed form.
+Scanning $k_{\parallel}/k_{\perp}=1\to10^{4}$ at $L=64$:
+\begin{itemize}
+\item the transverse tension structure factor develops the flat pinch-point plateau while the
+longitudinal one vanishes --- the emergent Gauss law $\nabla\!\cdot\!\mathbf{T}=0$ of
+Eq.~(\ref{eq:gauss}) becomes exact as the constraint hardens;
+\item the screening length obeys Eq.~(\ref{eq:screening}) exactly
+($\xi/a=1,\;3.16,\;10,\;31.6,\;100$ across the scan), so the unscreened Coulomb limit is the
+inextensible medium itself;
+\item the gauge field is a rank-1 (vector) $U(1)$ --- the pinch-point tensor is the standard
+transverse projector, not the rank-2 fracton form, as expected for a stretch-only network ---
+and the gapless transverse doublet disperses linearly, $\omega=c_{T}|\mathbf q|$ with
+$c_{T}^{2}=\langle T\rangle/\rho$.
+\end{itemize}
+A defect (cut bond) terminates two strings and sources $\mathbf{T}$ with opposite signs at the
+two dangling ends, so the network carries $\pm$ charges whose screened interaction crosses to the
+pure Coulomb form for $R\ll\xi$. The Gaussian-exact correlators above fix the \emph{kinematic}
+gauge structure --- Gauss law, transverse projector, screening, and the degenerate transverse
+doublet --- without approximation; establishing the \emph{magnitude} and statistics of the emergent
+$1/R$ charge law empirically is the provisional element treated in Sec.~\ref{sec:stage2}.
+
+\section{Isotropy and the photon identification}
+\label{sec:stage4}
+The minimal axial-bond network is strongly anisotropic: the transverse speed varies by a factor
+$17.3$ between $(100)$ and $(111)$ at $k_{\parallel}/k_{\perp}=10^{3}$. Anisotropy is a property
+of the microscopic ``dielectric,'' not of the gauge structure: adding twelve face-diagonal
+$\langle110\rangle$ central springs of stiffness $k_{\rm fd}$ and scanning $k_{\rm fd}$, the
+transverse-speed anisotropy falls monotonically from $17.3$ ($k_{\rm fd}=0$) to below $10^{-3}$
+at $k_{\rm fd}=k_{\parallel}$, while the two transverse branches remain exactly degenerate
+(splitting $0$ to machine precision) at every $k_{\rm fd}$. At the isotropic point the
+longitudinal/transverse speed ratio is $\sqrt3$ --- an ordinary isotropic solid --- and this is
+where a potential objection dissolves: the gauge sector does not live in the displacement phonons
+but in the \emph{tension field}, whose divergence-free constraint, pinch-point correlator and
+transverse doublet persist at any $k_{\rm fd}$ because they are enforced by the constraint algebra
+of Eq.~(\ref{eq:gauss}), not by the phonon spectrum. The Maxwell-photon identification therefore
+rests on the invariant content: \emph{two exactly degenerate gapless transverse modes riding a
+divergence-free flux field} --- the polarization count and algebra of a massless vector --- with
+the longitudinal phonon an ordinary compression mode that does not couple to the gauge sector.
+
+\section{Instrument validation (imposed Maxwell)}
+\label{sec:stage1}
+To validate the solver and the Coulomb-energy estimators used for the charge-sector test
+(Sec.~\ref{sec:stage2}), we \emph{impose} the field content: a $CP^{1}$ director with an explicit
+$\kappa(\nabla\times a)^{2}$ term on $L=128^{3}$, with a $\pm2\pi$ monopole pair at separation $R$.
+Conjugate-gradient relaxation reproduces the analytic pair energy
+$V=q^{2}/(8\pi\kappa R)$ to relative deviation $3.6\times10^{-5}$ at $R=6$, rising monotonically
+to $1.5\times10^{-3}$ at $R=40$ (crossing $5\times10^{-4}$ near $R=22$; residual ratio
+$<10^{-7}$ throughout). The pipeline --- lattice curl, pair insertion, energy differencing --- is
+exact to the accuracy the charge-sector test requires. This section demonstrates nothing about
+emergence; it calibrates the instrument.
+
+\section{Provisional: emergent Coulomb charges}
+\label{sec:stage2}
+\begin{figure}[t]\includegraphics[width=\columnwidth]{figE_pinch.pdf}
+\caption{\label{fig:pinch}Emergent Coulomb-phase pinch point (cubic-dimer worm Monte Carlo, $L=48$,
+$2500$ snapshots). The transverse flux structure factor $S_\perp$ is flat at small $|\mathbf q|$
+(plateau $0.390\pm0.005$, flatness $1.4\%$) along the $\langle100\rangle$ and $\langle110\rangle$
+cuts, rising toward the zone boundary as expected from lattice corrections --- the Henley signature
+$\langle B_aB_b\rangle\propto(\delta_{ab}-\hat q_a\hat q_b)$ of a divergence-free emergent gauge
+field, with flux stiffness $K=5.13$. Combined with a \emph{confirmed} real-space coefficient $\mu$
+this would fix the monomer charge via $q_m^{2}=4\pi\mu K$ ($\approx22.7$ for $\mu\approx0.35$); that
+coefficient is provisional (see text).}\end{figure}
+The final link --- that the $\pm$ defects of the intact network interact by the \emph{entropic}
+Coulomb law $F(R)=-\mu k_{\rm B}T_{\rm th}/R$ predicted in Eq.~(\ref{eq:maxwell}) --- we report as
+\emph{provisional}, pending a higher signal-to-noise test. The cleanest hard-constraint proxy is
+the close-packed cubic-dimer ensemble: every site hosts exactly one dimer end (the analogue of
+Eq.~(\ref{eq:gauss})), the Hamiltonian contains \emph{no} $(\nabla\times B)^{2}$ or any field term,
+and defects are monomers. Worm Monte Carlo at $L=48$ ($2\times10^{6}$ sweeps,
+$2.8\times10^{4}$ defect-pair vectors) yields two observables of unequal robustness.
+
+\emph{Robust --- the pinch point.} The transverse flux structure factor from $2500$ configuration
+snapshots is flat at small $|\mathbf q|$ (plateau $0.390\pm0.005$, flatness $1.4\%$;
+Fig.~\ref{fig:pinch}) --- the Henley signature
+$\langle B_{a}B_{b}\rangle\propto(\delta_{ab}-\hat q_{a}\hat q_{b})$ of an emergent divergence-free
+gauge field, with flux stiffness $K=5.13$. This corroborates the exact pinch point of
+Sec.~\ref{sec:stage3} in a genuinely non-Gaussian, field-free model.
+
+\emph{Provisional --- the $1/R$ coefficient.} The monomer-pair free energy is nearly flat across
+$R=6$--$24$: a shell-averaged fit to $1/R$ currently returns $R^{2}\approx0.009$ (with a $\ln R$
+diffusion control fitting comparably), i.e.\ the Coulomb signal presently sits at or below the
+sampling noise. A per-vector estimator over all $2.8\times10^{4}$ separation vectors returns a
+tentative coefficient $\mu\approx0.35$ (nominal $R^{2}=0.97$), but this estimator is not a rigorous
+discriminant and we do \emph{not} treat it as an established measurement. A higher signal-to-noise
+run ($L\ge256$, deeper time-averaging) is underway and will be reported only if it clears a
+pre-registered threshold ($R^{2}\ge0.9$ on the shell-averaged $1/R$ fit with $\mu$ stable). Should
+$\mu$ be confirmed, it fixes the monomer charge through the identity $q_{m}^{2}=4\pi\mu K$ (with
+$K=5.13$ this gives $q_m^{2}\approx22.7$); until then the \emph{magnitude} of the charge is left
+open. What is \emph{not} in question is the origin of the interaction: with zero field energy in the
+Hamiltonian, any $1/R$ that survives is necessarily entropic --- proportional to $T_{\rm th}$ ---
+exactly the emergence claim.
+
+\section{Scope and honest limits}
+\label{sec:scope}
+What is demonstrated: an emergent, unscreened-in-the-limit $U(1)$ gauge sector --- Gauss law,
+entropic Maxwell term, pinch-point flux correlations, and an isotropizable two-polarization gapless
+transverse mode --- arising from the inextensibility constraint of a classical mechanical network,
+with no gauge postulate; the $\pm$ Coulomb-charge magnitude that would complete the sector is
+provisional and under test (Sec.~\ref{sec:stage2}). What is \emph{not} demonstrated, as a
+matter of principle rather than pending work: (i) the identification of this $U(1)$ with
+electromagnetism beyond the little-group content (matter coupling and the charge spectrum are
+external inputs); (ii) charge quantization, which in the parent program is supplied independently
+by the topology of point defects ($\pi_{2}$) and is conditional on precisely the identification
+made here; (iii) the \emph{value} of the coupling: the emergent stiffness $K$ is a continuous
+material parameter (a length-scale ratio), so a parameter-free fine-structure constant is outside
+the mechanism's reach --- topology pins windings and ratios, not lengths. The medium hosts
+electrodynamics; it does not select its constants.
+
+\section{Conclusion}
+The defining constraint of a classical ball-and-string medium --- inextensibility --- is not
+merely compatible with an emergent $U(1)$: it \emph{is} one. Force balance on the constraint
+manifold is a Gauss law, and the Gaussian-exact mechanics of the medium itself carries a
+divergence-free tension field with a transverse pinch-point correlator, a diverging screening
+length, and a gapless, exactly degenerate transverse doublet --- by polarization count and algebra,
+the little-group content of a photon. This kinematic $U(1)$ structure is established without
+approximation. The remaining element --- that network defects are entropic Coulomb charges of a
+definite magnitude --- is supported in principle (a zero-field-energy proxy, so any surviving $1/R$
+is entropic) but not yet established empirically; a higher signal-to-noise test is underway
+(Sec.~\ref{sec:stage2}). Within the parent program the exact structure discharges the
+\emph{kinematic} medium-side condition of the charge-quantization result; confirming the charge
+\emph{magnitude}, together with the electroweak and quantitative-coupling questions, remains
+outside this paper.
+
+\emph{Data and code availability.} Single-file scripts and result JSONs for all stages
+(\texttt{cp1\_maxwell\_stage1.py}, \texttt{dimer\_worm\_stage2.py}, \texttt{stage2\_pinch.py},
+\texttt{stage3\_cosserat.py}, \texttt{stage3b\_isotropy.py} and their \texttt{stage*.json}
+outputs) live under \texttt{sims/} in the paper repository with SHA-256 manifests.
+
+\begin{thebibliography}{9}
+\bibitem{huse2003} D.~A. Huse, W. Krauth, R. Moessner, and S.~L. Sondhi,
+Phys. Rev. Lett. \textbf{91}, 167004 (2003).
+\bibitem{isakov2004} S.~V. Isakov, K. Gregor, R. Moessner, and S.~L. Sondhi,
+Phys. Rev. Lett. \textbf{93}, 167204 (2004).
+\bibitem{henley2010} C.~L. Henley, Annu. Rev. Condens. Matter Phys. \textbf{1}, 179 (2010).
+\bibitem{castelnovo2008} C. Castelnovo, R. Moessner, and S.~L. Sondhi,
+Nature \textbf{451}, 42 (2008).
+\bibitem{wen2003} X.-G. Wen, Phys. Rev. B \textbf{68}, 115413 (2003).
+\bibitem{fennell2009} T. Fennell \emph{et al.}, Science \textbf{326}, 415 (2009).
+\bibitem{kleinert} H. Kleinert, \emph{Gauge Fields in Condensed Matter} (World Scientific,
+Singapore, 1989).
+\end{thebibliography}
+\end{document}

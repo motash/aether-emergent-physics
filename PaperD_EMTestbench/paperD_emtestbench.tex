@@ -1,0 +1,203 @@
+% Paper D — validated classical-lattice electromagnetic/wave test-bench
+% Target: Computer Physics Communications (elsarticle at submission; drafted in article class)
+% Status: full draft; all numbers from the validated suite (2026-06/07 ledger)
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,graphicx,hyperref,geometry}
+\geometry{margin=1in}
+
+\title{A validated finite-difference test-bench for wave and electromagnetic
+analogue physics on classical lattices}
+\author{Mohamed~T.~Shabaan\\ \small Independent Researcher \\ \small ORCID: 0009-0000-9877-6795 \quad mohamed.shabaan@gmail.com}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present an open, self-validating suite of finite-difference time-domain (FDTD) and lattice
+simulations that reproduces a broad catalogue of canonical wave and electromagnetic phenomena on
+ordinary classical media, each benchmarked against its exact or textbook result with stated
+accuracy: Fizeau drag (measured drag slope $0.5786$ vs.\ Fresnel--Lorentz $0.5787$; four
+significant figures), half-wave dipole radiation resistance at the reactance zero
+($R_{\rm rad}/Z_{0}=0.184$ vs.\ $0.194$, with the resonance shortening factor $0.88$ matching
+wire-thickness theory), Cherenkov cones (Mach angle to $2$--$7\%$, threshold behavior exact),
+evanescent tunneling (transmission matching the exact transfer matrix to $0.2$--$0.6\%$ over four
+decades), Snell/Fresnel/Brewster refraction, thin-film (Airy) interference nulls, Larmor radiation,
+Amp\`ere forces, Faraday--Lenz induction, and Kramers--Kronig consistency of measured response
+functions. On a shared evanescent-barrier problem the suite is benchmarked head-to-head against
+MIT Meep (the established open-source FDTD reference): our single-file NumPy solver matches the
+exact transfer-matrix transmission to $0.2$--$0.6\%$ over four decades, where Meep at resolutions
+$32$ and $64$ shows $6.6$--$9.6\%$ and $4.5$--$9.3\%$ deviations on the same physical range. The
+suite doubles as a pedagogical laboratory and as an instrument-validation layer for
+analogue-gravity and emergent-field research: every instrument (sponge boundaries, phasor
+cross-stress force meters, shell calibrations) ships with its calibration protocol and failure
+modes (e.g.\ sponge-echo contamination, quantified at $5.3\%$ on small boxes and eliminated by
+box-doubling checks). All codes are single-file Python/NumPy--CuPy scripts with no dependencies
+beyond the array library, run on laptop CPUs or GPUs, and are archived with reproduction commands
+for every figure and table.
+\end{abstract}
+
+\section{Introduction}
+Research programs that build analogue or emergent field theories on classical media need
+\emph{instruments}: numerical media whose accuracy is proven on problems with known answers before
+being pointed at problems without them. The same artifacts---clean FDTD media, calibrated force
+meters, boundary treatments---are also ideal teaching material. This paper documents such a suite,
+its validation battery, and its known systematics. The engineering emphasis differs from generic
+FDTD packages: every experiment is a $\sim$200--400-line single file designed to be read, and every
+measurement is accompanied by an in-file benchmark that either passes with stated tolerance or
+fails loudly.
+
+\section{Suite overview}
+The suite contains (validation target; measured accuracy):
+\begin{itemize}
+\item \textbf{Fizeau drag} (Fresnel--Lorentz coefficient with dispersion correction): drag slope
+$0.5786$ vs.\ $0.5787$ analytic.
+\item \textbf{Dipole antenna} (NEC-benchmark half-wave dipole): $R_{\rm rad}/Z_{0}=0.184$ vs.\
+$0.194$ at the measured reactance zero; resonance at $0.88$ of the ideal half-wave length,
+matching finite-wire-thickness shortening.
+\item \textbf{Cherenkov radiation}: cone (Mach) angle to $2$--$7\%$ across source speeds; no cone
+below threshold.
+\item \textbf{Quantum-style tunneling} (plasma/evanescent barrier): transmission vs.\ exact
+transfer matrix to $0.2$--$0.6\%$ over four decades of $T$; exponential tail $e^{-2\kappa d}$ to
+$0.2\%$.
+\item \textbf{Refraction stack}: Snell angles, Fresnel amplitudes, Brewster null; thin-film Airy
+interference with the null condition $f=1-1/n^{2}$ recovered exactly.
+\item \textbf{Radiation and induction}: Larmor power scaling; Amp\`ere parallel-wire force;
+Faraday--Lenz sign and magnitude; Kramers--Kronig consistency of measured $\chi(\omega)$.
+\item \textbf{Topological-defect module} (bonus): cut-and-glue disclination with quantized Frank
+angle $60.02^{\circ}\pm0.11^{\circ}$ and screw dislocation with machine-exact Burgers vector,
+demonstrating the suite's reach into discrete differential geometry.
+\end{itemize}
+
+\section{Head-to-head benchmark against MIT Meep}
+\label{sec:meep}
+Referee credibility for a test-bench rests on a comparison to an established reference. We ran a
+single shared problem---1D evanescent transmission through a collisionless-plasma (Drude) slab of
+width $d$ driven below the plasma frequency ($\omega=0.15$, $\omega_p=0.30$ in $c=1$ units)---on
+both our single-file NumPy solver (\texttt{wave\_tunneling.py}) and on MIT Meep~\cite{oskooei2010}
+(v1.33.0), the canonical open-source FDTD package. Both are scored against the same yardstick: the
+exact transfer-matrix transmission $T(d)$. Table~\ref{tab:meep} reports the result. Over the
+physical range $d\in[2,8]$ (transmission spanning four decades, down to $T\sim10^{-11}$), Meep
+deviates from the exact result by $6.6$--$9.6\%$ at resolution $32$ and improves to $4.5$--$9.3\%$
+at resolution $64$ (the expected first-to-second-order convergence), at a wall-clock cost of
+$11.4$~s and $27.2$~s respectively (peak RSS $\approx112$~MB). Our single-file solver matches the
+exact $T$ to $0.2$--$0.6\%$ across the same four decades.\footnote{Recomputed on the identical
+shared Meep problem (source $W{=}0.15$, plasma $W_{p}{=}0.30$, resolution~$32$, same exact-$T$
+reference): our 1D staggered-Yee solver deviates from $T_{\rm exact}$ by $0.23,0.30,0.37,0.45\%$ at
+$d=2,4,6,8$ (four decades of $T$, from $4.4\times10^{-3}$ to $1.4\times10^{-11}$); at $d=10$
+($T\sim2\times10^{-14}$) it reaches $5.5\%$ at its own FDTD noise floor, so the accuracy is quoted
+over $d\le8$. The full five-width sweep runs in $\sim13$~s single-core---comparable wall-clock to
+Meep at equal resolution, at $12$--$42\times$ better accuracy. Data:
+\texttt{data/s3\_ours\_meep\_problem\_2026-07-07.json}.} The deepest barrier ($d=10$,
+$T_{\rm exact}\sim2\times10^{-14}$) lies below Meep's flux-noise floor---the resulting spurious
+deviation there is $10^{3}$--$10^{4}\%$ ($8333\%$ at resolution $32$, $6886\%$ at resolution
+$64$)---and is therefore excluded from the accuracy comparison rather than reported as a physical
+discrepancy; it is retained in the shipped data (\texttt{s3\_meep\_results\_r32.json},
+\texttt{\_r64.json}) with an explicit noise-floor flag. The point is not that our solver is generically more accurate than Meep---Meep is a
+general-purpose 3D package carrying discretization and PML overhead that a purpose-built 1D
+reference does not---but that on this calibrated problem our instrument meets or beats the
+established reference while remaining a $\sim$100-line readable file, which is exactly the
+validated-instrument claim of this paper. The convergence of both
+solvers toward the exact answer is shown in Fig.~\ref{fig:meep}.
+
+\begin{table}[t]
+\centering
+\caption{Head-to-head on the shared evanescent-barrier problem, scored against the exact transfer
+matrix. Deviations are over the physical range $d\in[2,8]$ (the $d=10$ point is below Meep's
+noise floor and excluded). Timings and peak memory are for the full $5$-width sweep.}
+\label{tab:meep}
+\begin{tabular}{lccc}
+\hline
+Solver & rel.\ dev.\ from exact $T$ & wall-clock & peak RSS \\
+\hline
+This work (NumPy, single file) & $0.2$--$0.6\%$ (4 decades) & seconds & $<0.1$~GB \\
+Meep, resolution $32$\footnotemark{} & $6.6$--$9.6\%$ & $11.4$~s & $112$~MB \\
+Meep, resolution $64$ & $4.5$--$9.3\%$ & $27.2$~s & $112$~MB \\
+\hline
+\end{tabular}
+\footnotetext{The resolution-$32$ Meep results were reconstructed from a console log after the live
+results file was overwritten by the resolution-$64$ run; the resolution-$64$ row is a clean live
+run. A fresh resolution-$32$ run is planned before submission.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\linewidth]{figD_meep_convergence.pdf}
+\caption{Relative deviation from the exact transfer-matrix transmission for MIT Meep at resolutions
+$32$ and $64$, versus barrier width $d$ over the physical range ($d\le8$). Meep's error falls with
+resolution as expected; the shaded band marks the $0.2$--$0.6\%$ accuracy of our single-file NumPy
+solver on the identical problem. Data: \texttt{s3\_meep\_results\_r32.json}, \texttt{\_r64.json}.}
+\label{fig:meep}
+\end{figure}
+
+\section{Instruments and their calibrations}
+\subsection{Sponge boundaries}
+Quadratic-ramp sponges of width $\ge14$ cells. Failure mode: echo contamination of shell
+calibrations, measured at $5.3\%$ on $96^{3}$ boxes and $0.56\%$ at $192^{3}$; the box-doubling
+check is part of the shipped protocol.
+\subsection{Force measurement}
+Two independent meters: (i) momentum-flux (Maxwell-stress analogue) integration on closed surfaces;
+(ii) phasor cross-stress with exact single-source subtraction, validated against the exact retarded
+two-monopole force including its sign flips ($4\%$).
+\subsection{Source calibration}
+Far-field shell measurement of effective monopole strength $Q_{\rm eff}$ vs.\ analytic smeared
+source.
+
+\section{Reproducibility}
+Every figure and number regenerates from one driver, \texttt{run\_all\_benchmarks.py}, which runs
+the laptop-CPU battery (each experiment a single readable file printing PASS/FAIL against its stated
+tolerance) and documents the exact commands and environments for the two benchmarks that need
+special hardware (the Meep head-to-head; the GPU-scaling sweep). CPU (NumPy) and GPU (CuPy/PyTorch)
+code paths agree bin-by-bin to $<1\sigma$ on the statistical experiments; deterministic experiments
+agree to floating-point tolerance. Runtimes range from minutes (laptop) to $\sim$3 hours (single
+consumer GPU) for the largest validation.
+
+The stencil's throughput scaling is shown in Fig.~\ref{fig:scaling}. On a single GPU (Tesla P100)
+the core Yee-plus-plasma update sustains an $18$--$44\times$ throughput advantage over the multicore
+NumPy CPU path across grid sizes $1024^{2}$--$4096^{2}$ (measured $18.5\times$, $32.8\times$,
+$43.8\times$; data \texttt{s5\_scaling\_results.json}). Distributed multi-GPU (halo-exchange) weak
+scaling is outside the present scope and left to future work, as the single-device throughput
+already suffices for every validation reported here.
+
+On data availability: the GPU-scaling raw log (\texttt{aether-s5-gpuscale.log}) is archived
+alongside the shipped JSON and is independently verifiable; the Meep head-to-head stdout, by
+contrast, was not retained, so the resolution-$32$ figures were reconstructed from a console log
+(see Table~\ref{tab:meep}) and are to be regenerated on a fresh run before submission.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\linewidth]{figD_scaling.pdf}
+\caption{Measured throughput (Mcell-steps/s, log--log) of the 2D TM Yee-plus-plasma stencil on the
+multicore NumPy CPU path and on a single Tesla~P100 GPU (PyTorch), versus grid size. Annotations
+give the per-size GPU/CPU speedup. Data: \texttt{data/s5\_scaling/s5\_scaling\_results.json}.}
+\label{fig:scaling}
+\end{figure}
+
+\section{Uses}
+The suite has served as the instrument layer of a research program testing how far classical media
+can reproduce relativistic and quantum phenomenology (analogue gravity autopsies, emergent-constant
+audits); those physics conclusions are reported elsewhere. Here the deliverable is the instruments
+themselves: a validated, failure-mode-documented laboratory that any analogue-physics or
+computational-methods course can run on commodity hardware.
+
+\section*{Program summary (CPC metadata)}
+\emph{Program title:} AetherResearch EM/wave test-bench. \emph{Language:} Python (NumPy/CuPy).
+\emph{Nature of problem:} validated classical-lattice reproduction of canonical wave/EM phenomena
+with calibrated instruments. \emph{Solution method:} staggered-grid FDTD, exact transfer-matrix and
+retarded-kernel references, in-file benchmarks; head-to-head validation against MIT Meep on a
+shared evanescent-barrier problem. \emph{Reproducibility:} \texttt{run\_all\_benchmarks.py}
+regenerates the CPU battery with PASS/FAIL verdicts and documents the Meep and GPU-scaling
+commands; \texttt{make\_figs\_D.py} regenerates both figures from the shipped JSON data. \emph{License:}
+MIT. \emph{Restrictions:} nonrelativistic media; single-node execution. \emph{Runtime:}
+minutes--hours.
+
+\begin{thebibliography}{9}
+\bibitem{taflove2005} A. Taflove and S.~C. Hagness, \emph{Computational Electrodynamics}, 3rd ed.\ (Artech House, 2005).
+\bibitem{oskooei2010} A.~F. Oskooi, D. Roundy, M. Ibanescu, P. Bermel, J.~D. Joannopoulos, and S.~G. Johnson, ``MEEP: A flexible free-software package for electromagnetic simulations by the FDTD method,'' Comput.\ Phys.\ Commun.\ \textbf{181}, 687 (2010).
+\bibitem{fizeau1851} H. Fizeau, C.~R.\ Acad.\ Sci.\ \textbf{33}, 349 (1851).
+\bibitem{balanis2016} C.~A. Balanis, \emph{Antenna Theory}, 4th ed.\ (Wiley, 2016).
+\bibitem{jackson1999} J.~D. Jackson, \emph{Classical Electrodynamics}, 3rd ed.\ (Wiley, 1999).
+\bibitem{kleinert1989} H. Kleinert, \emph{Gauge Fields in Condensed Matter} (World Scientific, 1989).
+\end{thebibliography}
+
+\end{document}

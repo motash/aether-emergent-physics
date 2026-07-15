@@ -1,0 +1,170 @@
+% Paper BH — standalone PRE-class short paper (Gemini routing + title ruling 2026-07-12).
+% All numbers trace to archived, hashed harvests (Papers/PaperG_Gravity/data/harvest_bh_*).
+% TERMINOLOGY BOUND (Gemini, binding): "apparent acoustic trapped surface" + "singularity-free
+% bounce" only; NEVER the unmodified word "horizon".
+\documentclass[aps,pre,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,hyperref,xcolor}
+\newcommand{\pending}[1]{\textcolor{red}{[[#1]]}}
+
+\begin{document}
+
+\title{Critical formation of an apparent acoustic trapped surface\\
+and non-singular bounce in a classical lattice}
+
+\author{Mohamed~T.~Shabaan}
+\email{mohamed.shabaan@gmail.com}
+\thanks{ORCID: 0009-0000-9877-6795}
+\affiliation{Independent Researcher}
+\date{\today}
+
+\begin{abstract}
+We evolve a classical, barotropic compressible medium on a $256^{3}$ lattice whose local wave
+speed \emph{softens} under compression, $c_{\rm eff}^{2}=c_{0}^{2}(1-\alpha\,\delta)+A_{\rm hc}\,
+\langle\delta-\delta_{h}\rangle_{+}^{3}$ with $\delta$ the fractional overdensity, terminated by
+a stiff hard-core floor. An imploding spherical shell drives the medium to high compression.
+Two robust phenomena emerge and are measured with pre-registered criteria across a parameter
+grid. First, an \emph{apparent acoustic trapped surface} forms: a region within which the
+inward flow speed exceeds the local (softened) signal speed, so outgoing acoustic signals cannot
+escape; it persists for $\tau_{\rm trap}\simeq23$ lattice light-crossing times at the fiducial
+parameters. Second, the collapse ends in a \emph{singularity-free bounce}: the peak density
+halts at a finite value ($\rho_{\rm peak}\simeq10\,\rho_{0}$) on the hard-core floor and the
+central inflow reverses --- no divergence, the lattice-regularized core acting as a natural
+floor. Both phenomena form across the entire $v_{0}\in[1.5,3.0]\times\alpha\in[0.4,0.8]$ grid
+and are essentially independent of the softening parameter $\alpha$, indicating an emergent
+kinematic universality. A sharp \emph{formation threshold} at a critical implosion strength
+$v_{0}^{\ast}\approx0.45$ --- defined, as in gravitational critical collapse, by the first
+appearance of the trapped surface --- separates sub-threshold implosions, which stall without
+reversal, from trapped-surface formation above it; the singularity-free bounce itself requires
+still stronger drive, so surface formation and bounce are distinct thresholds. The construction is a purely classical, mechanically transparent analog: no
+metric, no field equations, only a compression-softened sound speed and a stiff floor.
+Extraction of the outgoing metric-gradient (gravitational red-shift) signature is beyond the
+resolving power of the present first-order finite-volume scheme and is deferred to $\ge2$nd-order
+methods.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Analog-gravity systems reproduce kinematic features of curved spacetime --- most famously the
+acoustic (``dumb'') hole, where a fluid flowing faster than its sound speed traps sound
+\cite{Unruh1981}. Almost all such constructions impose a \emph{fixed} background flow. Here we
+ask a sharper question in a fully dynamical, classical medium: when a compressible medium whose
+signal speed \emph{falls under compression} is driven to implode, does it (i) dynamically form
+an apparent acoustic trapped surface, and (ii) avoid a central singularity? We find both, we
+map their robustness, and we locate a sharp critical implosion strength for trapped-surface
+formation --- the acoustic counterpart of the Choptuik threshold in gravitational collapse
+\cite{Choptuik1993}. We are careful throughout to claim only what the kinematics supports: a
+locally defined \emph{apparent} trapped surface, not a globally characterized causal boundary.
+
+\section{Model}
+A barotropic medium $(\rho,\mathbf{v})$ on an $L^{3}$ periodic lattice ($L=256$, spacing 1,
+$c_{0}=1$) obeys the Euler system $\partial_{t}\rho+\nabla\!\cdot(\rho\mathbf v)=0$,
+$\partial_{t}(\rho\mathbf v)+\nabla\!\cdot(\rho\mathbf v\mathbf v)=-\nabla P(\rho)$, integrated by
+a conservative Rusanov (local Lax--Friedrichs) scheme with RK2 stepping. The pressure derives
+from a compression-softened, hard-core-terminated sound speed,
+\begin{equation}
+c_{\rm eff}^{2}(\delta)=c_{0}^{2}\max(1-\alpha\delta,\,\epsilon)+A_{\rm hc}\,\max(\delta-\delta_{h},0)^{3},
+\quad \delta\equiv\tfrac{\rho}{\rho_{0}}-1,
+\end{equation}
+with $\epsilon=0.04$, $\delta_{h}=4$, $A_{\rm hc}=3$, and $P(\rho)=\int c_{\rm eff}^{2}\,d\rho$.
+The softening ($\alpha>0$) is what allows the inflow to overtake the signal speed; the hard-core
+term is the incompressible floor that produces the bounce. An imploding Gaussian shell of peak
+inward speed $v_{0}$ at radius $r_{0}=60$ sets the initial momentum; a sponge layer absorbs at
+the box edge. This is deliberately the \emph{minimal} classical ingredient set --- there is no
+gravitational potential and no metric.
+
+\section{Diagnostics}
+From radially-averaged profiles sampled in time we extract: (a) the \emph{apparent trapped
+radius} $r_{h}(t)$, the outermost radius at which the inward flow speed exceeds the local
+$c_{\rm eff}$ (outgoing acoustic signals cannot escape); (b) the \emph{persistence}
+$\tau_{\rm trap}$, the longest continuous interval with $r_{h}>0$; (c) the peak density
+$\rho_{\rm peak}$ and whether the central radial velocity reverses (the bounce). Pre-registered
+pass conditions: a trapped surface is deemed to form if $r_{h}>0$ for any sampled time; the
+bounce is non-singular if $\rho_{\rm peak}$ is finite (floor-limited) and the inflow reverses.
+
+\section{Results}
+\subsection{Fiducial configuration}
+At $(\alpha,v_{0})=(0.6,2.5)$, three independent seeds give an apparent trapped surface
+persisting $\tau_{\rm trap}=22.97\pm0.08$ lattice times and a non-singular bounce with
+$\rho_{\rm peak}=10.05\pm0.44\,\rho_{0}$ (finite; inflow reverses $\sim1$ time unit after peak).
+The reproduction across seeds is at the $<1\%$ level.
+
+\subsection{Robustness across the grid}
+\begin{figure}[t]\includegraphics[width=\linewidth]{fig_robustness.pdf}
+\caption{\label{fig:rob}Across the full $v_{0}\times\alpha$ grid the apparent trapped surface and
+non-singular bounce form at \emph{every} point. $\tau_{\rm trap}$ (all $>10$) decreases with
+$v_{0}$ while the trapped radius $r_{h}$ and $\rho_{\rm peak}$ increase; all three are nearly
+independent of the softening $\alpha$.}\end{figure}
+Figure~\ref{fig:rob} shows the 12-point grid ($v_{0}\in\{1.5,2,2.5,3\}$,
+$\alpha\in\{0.4,0.6,0.8\}$). Every configuration forms a trapped surface and bounces. Two trends
+are physical and monotone: a stronger implosion produces a \emph{larger, denser} trapped core
+($r_{h}$: 68$\to$74; $\rho_{\rm peak}$: 9$\to$11) but a \emph{shorter-lived} one ($\tau_{\rm
+trap}$: 34$\to$20), because the more violent rebound off the hard core launches an outgoing
+shock that destroys the inflow condition sooner. Strikingly, the results are almost independent
+of $\alpha$ (curves for $\alpha=0.4,0.6,0.8$ overlie to within a few percent), pointing to an
+emergent kinematic universality: once the medium can trap, the geometry of trapping is set by
+the flow, not by the details of the softening law.
+
+\subsection{Critical formation threshold}
+\begin{figure}[t]\includegraphics[width=0.85\linewidth]{fig_threshold.pdf}
+\caption{\label{fig:thr}Maximum trapped radius vs.\ implosion strength ($\alpha=0.6$). Below
+$v_{0}^{\ast}\approx0.45$ no trapped surface forms; the sub-threshold implosion decelerates into a
+dense but stable core without macroscopic reversal (dissipative stagnation). Above threshold a
+trapped surface appears and grows. The onset is sharp.}\end{figure}
+Scanning $v_{0}$ at $\alpha=0.6$ (Fig.~\ref{fig:thr}) reveals a sharp threshold. For
+$v_{0}\le0.4$ no trapped surface forms ($r_{h}=0$) and the implosion stalls --- a finite,
+floor-limited $\rho_{\rm peak}$ with \emph{no} inflow reversal (dissipative stagnation, not a
+bounce); for $v_{0}\gtrsim0.45$ a trapped surface appears and $r_{h}$ grows with $v_{0}$.
+Trapped-surface formation and the singularity-free bounce are \emph{distinct} thresholds: the
+bounce (inflow reversal off the hard-core floor) sets in only for substantially stronger drive
+($v_{0}\gtrsim1.5$), so an intermediate band forms a trapped surface without yet reversing. The
+critical value $v_{0}^{\ast}\approx0.45$, defined by the first appearance of a trapped surface,
+is the acoustic-medium counterpart of the critical amplitude separating dispersal from
+black-hole formation in gravitational collapse \cite{Choptuik1993}.
+
+\section{Scope and interpretation}
+We claim strictly kinematic, locally defined objects. The ``trapped surface'' is
+\emph{apparent}: a surface inside which outgoing characteristics of the acoustic metric turn
+inward; we do not assert a globally characterized causal boundary and do not use the unmodified
+term for one. The ``bounce'' is the finite-density turnaround enforced by the hard-core floor;
+its analog value is the lattice regularization, not a claim about physical gravitational cores.
+The gravitational red-shift / effective-metric-gradient signature, which would phenomenologically
+confirm the outgoing-null structure, is not resolved by the present first-order Rusanov scheme
+(numerical dissipation and dispersion swamp phase-tracking of a weak probe over $256^{3}$); we
+defer it to a $\ge2$nd-order (e.g.\ MUSCL) reconstruction with an absorbing layer. What stands
+is a clean, reproducible, parameter-robust demonstration that a purely classical
+compression-softened medium dynamically forms an apparent acoustic trapped surface above a sharp
+critical drive and terminates in a singularity-free bounce.
+
+\paragraph{Resolution robustness.} A three-resolution Richardson study ($L\in\{128,192,256\}$) and
+an independent 1D spherically-symmetric continuum solver (both Rusanov and 2nd-order MUSCL, radial
+$N$ up to $4096$) confirm the central results are physical, not lattice artifacts. (i)~The
+trapped-surface threshold is finite and stable under refinement --- $v_{0}^{\ast}\approx0.41$ in
+the 1D continuum (scheme-independent) and $0.44$--$0.51$ across the 3D grid --- rather than
+drifting toward zero as a pure numerical-dissipation artifact would. (ii)~The bounce for
+$v_{0}\ge1.5$ is robust across resolution and scheme, and $\tau_{\rm trap}$ \emph{increases} under
+refinement ($11\!\to\!23$ from $L=128$ to $256$), showing first-order dissipation was
+\emph{eroding} the trapped surface, not manufacturing it. (iii)~The apparent sub-threshold
+``bounce'' seen at coarse resolution is itself a first-order artifact: in the continuum the weak
+implosion stalls without reversal, so trapped-surface formation and the mechanical bounce are
+decoupled.
+
+\section{Reproducibility}
+Single-file \texttt{cupy} kernel; each grid/threshold point is one deterministic implosion
+($256^{3}$, $t_{\max}=40$). Data (per-point JSON), the fiducial three-seed run, and SHA-256
+manifests are deposited. \pending{Zenodo DOI; pointer to Papers/VERIFICATION/CLAIMS\_BH.md.}
+
+\begin{acknowledgments}
+Simulation design, pre-registered pass criteria, and claim boundaries (including the strict
+trapped-surface / bounce terminology and the red-shift deferral) were set by an independent
+adversarial referee-model protocol; all rulings are archived in the program's verification
+ledger.
+\end{acknowledgments}
+
+\begin{thebibliography}{9}
+\bibitem{Unruh1981} W.~G.~Unruh, Phys.\ Rev.\ Lett.\ \textbf{46}, 1351 (1981).
+\bibitem{Choptuik1993} M.~W.~Choptuik, Phys.\ Rev.\ Lett.\ \textbf{70}, 9 (1993).
+\bibitem{BLV2011} C.~Barcel\'o, S.~Liberati, and M.~Visser, Living Rev.\ Relativ.\ \textbf{14}, 3 (2011).
+\bibitem{Visser1998} M.~Visser, Class.\ Quantum Grav.\ \textbf{15}, 1767 (1998).
+\end{thebibliography}
+\end{document}

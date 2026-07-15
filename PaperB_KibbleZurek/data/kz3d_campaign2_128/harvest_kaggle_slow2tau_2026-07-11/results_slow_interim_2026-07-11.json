@@ -1,0 +1,19 @@
+{
+ "mode": "cheap_subset_interim",
+ "N": 128,
+ "taus_run": [
+  400,
+  800
+ ],
+ "seeds": 10,
+ "INTERIM_4tau_slopes": {
+  "x*0.4": -0.787875914117377,
+  "x*0.5": -0.8487060218510587,
+  "x*0.6": -0.8641576106199872,
+  "fixed": -0.9907221864119904
+ },
+ "WARNING": "INTERIM ONLY \u2014 published B34 slope requires all 6 taus (merge DGX 400,800)",
+ "pred_MF": -0.75,
+ "pred_O3": -0.875,
+ "n_runs": 20
+}

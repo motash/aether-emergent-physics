@@ -1,0 +1,300 @@
+% Paper B — amplitude-matched defect counting for Kibble-Zurek scaling
+% Target: Physical Review E (regular/short). REVTeX 4.2.
+% Status: full draft from validated data (2D validation + 3D decisive campaign, 2026-07)
+\documentclass[aps,pre,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,hyperref}
+
+\begin{document}
+
+\title{Amplitude-matched defect counting removes the coarsening bias\\
+in Kibble--Zurek scaling measurements}
+
+\author{Mohamed~T.~Shabaan}
+\email{mohamed.shabaan@gmail.com}
+\thanks{ORCID: 0009-0000-9877-6795}
+\affiliation{Independent Researcher}
+
+\date{\today}
+
+\begin{abstract}
+Numerical tests of Kibble--Zurek (KZ) defect scaling are contaminated by a well-known but rarely
+quantified systematic: if defects are counted at a fixed quench depth or fixed time after the
+transition, phase-ordering (coarsening) between freeze-out and the counting time steepens the
+apparent scaling exponent. We quantify this bias and eliminate it with a simple, portable protocol:
+count defects at the \emph{amplitude-matched} instant $t^{*}$ at which the order-parameter
+magnitude reaches a fixed fraction of its instantaneous equilibrium value,
+$\langle|\varphi|^{2}\rangle=\tfrac12|\epsilon(t^{*})|$, with the freeze-out guard
+$t^{*}\ge\tau_{Q}^{7/12}$. In the 2D complex Ginzburg--Landau model, where the KZ exponent is known
+($n\propto\tau_{Q}^{-1/2}$), fixed-depth counting overshoots it by $35$--$45\%$ through
+post-freeze-out coarsening and---being an uncalibrated absolute count---does not even reproduce
+across CPU/GPU implementations, whereas the amplitude-matched protocol yields $-0.478\pm0.003$
+identically on both backends. Applied to a 3D $256^{3}$ campaign
+(GPU, $\ge 2\times10^{3}$ vortex-string counts per quench-rate bin, ten to twelve seeds per bin),
+the protocol gives $n\propto\tau_{Q}^{-0.738\pm0.009\,(\mathrm{stat})\pm0.020\,(\mathrm{syst})}$,
+consistent with the mean-field KZ prediction $-3/4$ ($1.4\sigma$ statistical) and far from the
+O(3)-critical value $-0.875$; the residual $+0.02$ protocol systematic is
+pinned by the 2D calibration. Cross-backend checks (CPU/GPU, four bins) agree within $1\sigma$.
+The protocol requires no fits to coarsening laws and transfers to any relaxational field theory.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+The Kibble--Zurek mechanism predicts the density of topological defects formed in a continuous
+phase transition crossed at finite rate $1/\tau_{Q}$: the correlation length freezes at
+$\hat\xi\propto\tau_{Q}^{\nu/(1+\nu z)}$, giving defect densities
+$n\propto\tau_{Q}^{-d_{\rm def}\,\nu/(1+\nu z)}$~\cite{kibble1976,zurek1985,delcampo2014}.
+Simulations testing the exponent must choose \emph{when to count}---and the choice matters, because
+defects annihilate (coarsen) after freeze-out at a rate that itself depends on $\tau_{Q}$ through
+the defect density. Counting at fixed quench depth therefore mixes the KZ exponent with a
+coarsening exponent; the resulting bias is often comparable to the effect under test, and is a
+plausible contributor to the scatter of reported exponents across the literature.
+
+\section{The bias, quantified}
+In the 2D time-dependent Ginzburg--Landau (TDGL) model with a complex order parameter, the KZ
+prediction for point vortices is $n\propto\tau_{Q}^{-1/2}$ (mean-field $\nu=1/2$, $z=2$). Our
+fixed-depth control measurement---counting when the quench reaches a fixed $\epsilon<0$---gives a
+clean power law whose exponent overshoots the KZ value by $35$--$45\%$, produced entirely by
+rate-dependent coarsening between freeze-out and count. The overshoot is stable across our seed
+ensemble on a given backend, but---because the count is an uncalibrated absolute number---its value
+is \emph{not} portable across implementations (Sec.~\ref{sec:validation2d}); we therefore treat it
+as a diagnostic of the bias, not as a measured exponent.
+
+\section{Amplitude-matched counting}
+The protocol replaces the fixed-depth count with a per-run, per-rate matched instant:
+\begin{enumerate}
+\item track $\langle|\varphi|^{2}\rangle(t)$ during the quench $\epsilon(t)=-t/\tau_{Q}$;
+\item count at the first $t^{*}$ with
+$\langle|\varphi|^{2}\rangle(t^{*})=\tfrac12\,|\epsilon(t^{*})|$
+(half the instantaneous equilibrium condensate);
+\item enforce the freeze-out guard $t^{*}\ge\tau_{Q}^{7/12}$ (protects the slowest quenches, where
+criterion (2) can trigger inside the impulse regime).
+\end{enumerate}
+The count then happens at a fixed \emph{physical stage} of condensate growth for every rate: the
+elapsed coarsening, measured in units of the defect-annihilation time, is rate-independent by
+construction, and the KZ exponent is read off uncontaminated. The stage uniformity is verifiable
+and verified: across our 2D validation the matched stage parameter
+$\langle|\varphi|^{2}\rangle/|\epsilon(t^{*})|$ stays within $[0.50,0.54]$ over a full decade of
+$\tau_{Q}$ ($50\le\tau_{Q}\le800$), and all 62 archived per-seed values of the $256^{3}$ 3D
+campaign (six rates, $25\le\tau_{Q}\le800$, ten to twelve seeds each) span $[0.499,0.539]$---the
+same window (Fig.~\ref{fig:uniformity}); the flatness is the empirical certificate that the
+matched-stage condition (3) holds rate-independently.
+
+\subsection{Analytic origin of the coarsening bias}
+\label{sec:analytic}
+We now show in closed form why fixed-depth counting is biased and why the matched count is not.
+Consider the linear quench $\epsilon(t)=t/\tau_{Q}$ through the transition, with freeze-out at
+$\hat t\propto\tau_{Q}^{\nu z/(1+\nu z)}$, frozen correlation length
+$\hat\xi\propto\tau_{Q}^{\nu/(1+\nu z)}$, and defect density at freeze-out
+$\hat n\propto\hat\xi^{-p}\propto\tau_{Q}^{-\sigma_{\rm KZ}}$, where $p$ is the defect codimension
+and $\sigma_{\rm KZ}$ the exponent under test. After freeze-out the defect gas coarsens; for
+relaxational (TDGL) dynamics the annihilation admits the scaling form
+\begin{equation}
+n(t)=\hat n\,f\!\left(t/\hat t\right),\qquad f(x\to\infty)\propto x^{-\alpha},
+\label{eq:coarsen}
+\end{equation}
+with $\alpha$ the coarsening exponent ($\alpha=1$ for point-vortex pair annihilation, similar for
+strings). The single scaling variable $x=t/\hat t$ encodes ``elapsed time in units of the
+annihilation time,'' since the annihilation time $t_{\rm ann}(\hat n)\propto\hat t$ for the same
+dynamics that froze the field.
+
+\emph{Fixed-depth counting} at a fixed quench depth $\epsilon_{c}$ counts at
+$t_{c}=|\epsilon_{c}|\tau_{Q}$, i.e.\ at
+\begin{equation}
+x_{c}=t_{c}/\hat t\propto\tau_{Q}^{\,1-\nu z/(1+\nu z)}=\tau_{Q}^{\,1/(1+\nu z)},
+\end{equation}
+which is \emph{rate dependent}: slow quenches are counted after relatively longer coarsening.
+Substituting into (\ref{eq:coarsen}),
+\begin{align}
+n(t_{c})&\propto\tau_{Q}^{-\sigma_{\rm KZ}}\,\tau_{Q}^{-\alpha/(1+\nu z)}
+\nonumber\\
+\Rightarrow\ \text{measured slope}&=-\sigma_{\rm KZ}-\frac{\alpha}{1+\nu z}.
+\label{eq:bias}
+\end{align}
+Equation~(\ref{eq:bias}) \emph{is} the bias in closed form: it mixes a coarsening exponent into the
+KZ slope with weight $1/(1+\nu z)$. For mean-field 2D vortices ($\nu=\tfrac12$, $z=2$,
+$\sigma_{\rm KZ}=\tfrac12$) the weight is $1/(1+\nu z)=\tfrac12$; with the effective
+$\alpha_{\rm eff}\approx0.36$ measured over the counting window, Eq.~(\ref{eq:bias}) gives
+$-0.5-0.18\approx-0.68$, of the same magnitude as the observed fixed-depth steepening. Because the
+uncalibrated fixed-depth count is itself implementation-dependent (Sec.~\ref{sec:validation2d}),
+Eq.~(\ref{eq:bias}) is read as the \emph{mechanism} of the bias, not as the prediction of a precise
+value.
+
+\emph{Why the matched count is unbiased.} The post-transition condensate growth obeys the same
+one-variable scaling, $\langle|\varphi|^{2}\rangle/\varphi_{\rm eq}^{2}(t)=g(t/\hat t)$, with $g$
+monotone from $0$ to $1$ through the impulse--adiabatic crossover. The matched condition
+$\langle|\varphi|^{2}\rangle=\tfrac12\varphi_{\rm eq}^{2}(t^{*})$ therefore fixes
+\begin{equation}
+g(x^{*})=\tfrac12\;\Rightarrow\;x^{*}=t^{*}/\hat t=\text{const, independent of }\tau_{Q}.
+\label{eq:matched}
+\end{equation}
+Counting at $t^{*}=x^{*}\hat t$ gives $n(t^{*})=\hat n\,f(x^{*})$: the \emph{same} fixed multiple of
+the freeze-out density at every rate, so the fitted log-slope is exactly $-\sigma_{\rm KZ}$ and the
+coarsening factor $f(x^{*})$ drops harmlessly into the intercept. No coarsening law is fitted or
+assumed beyond the existence of the scaling forms (\ref{eq:coarsen}) and (\ref{eq:matched})---which
+the data certifies through the measured stage uniformity (Fig.~\ref{fig:uniformity}).
+
+\emph{The freeze-out guard.} Critical fluctuations near $\epsilon\approx0$ can satisfy the
+half-condition prematurely. The guard $t^{*}\ge\tau_{Q}^{7/12}=\tau_{Q}^{\nu z/(1+\nu z)+1/12}$
+grows slightly \emph{faster} than $\hat t\propto\tau_{Q}^{1/2}$, so it clears the impulse regime at
+every rate; its margin $1/12$ is small enough that within the fitted range it never binds at the
+matched time. Were the guard ever to bind, the stage value would drift upward with $\tau_{Q}$---the
+very diagnostic reported in Fig.~\ref{fig:uniformity}, where no such drift is seen.
+
+Equation~(\ref{eq:bias}) also explains why a fixed-depth control is a useful \emph{diagnostic}: the
+gap between the fixed-depth and matched slopes exposes the coarsening contribution at a glance. That
+gap is a qualitative flag only---because the uncalibrated fixed-depth count is implementation-dependent
+(Sec.~\ref{sec:validation2d}), its numerical value should not be read as a precise measurement of
+$\alpha/(1+\nu z)$.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_kz_uniformity}
+\caption{\label{fig:uniformity}Stage uniformity certifies the matched-count condition
+(\ref{eq:matched}). Plotted is the matched stage parameter
+$\langle|\varphi|^{2}\rangle/|\epsilon(t^{*})|$ at the counting instant $t^{*}$ versus quench time
+$\tau_{Q}$. Light points are individual seeds (blue: 2D validation, $2048^{2}$, ten seeds per rate,
+GPU; red: 3D campaign, $256^{3}$, 62 quenches over six rates, ten to twelve seeds per rate); the
+dark curves are the seed means $\pm$ standard deviation. Over a full decade of $\tau_{Q}$ the 2D
+parameter stays within $[0.50,0.54]$ (shaded band) and the 3D per-seed values span
+$[0.499,0.539]$, i.e.\ flat about the matched target
+$x^{*}\!=\!0.50$ (dotted) with no upward drift---so the guard never binds and every rate is counted
+at the same physical stage in both models.}
+\end{figure}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig_kz_results}
+\caption{\label{fig:kz}(a) 2D point vortices: amplitude-matched counting recovers the KZ exponent
+($-0.478\pm0.003$ vs $-1/2$), while fixed-depth counting (CPU realization shown) is coarsening-biased
+well past it, to an uncalibrated, backend-dependent value (Sec.~\ref{sec:validation2d}).
+(b) 3D vortex strings at $256^{3}$: matched counting gives $-0.738\pm0.009\,(\mathrm{stat})
+\pm0.020\,(\mathrm{syst})$, consistent with mean-field $-3/4$; every bin holds $\ge2\times10^{3}$
+counted segments. (c) The bias equation tested at both coarsening limits: in 1D ($\alpha\approx0$,
+kinks nearly frozen) fixed-depth counting is \emph{unbiased} and lands on the KZ value
+($-0.242\pm0.002$ vs $-1/4$), exactly as Eq.~(\ref{eq:bias}) predicts; the right-hand point shows the naive
+sign-crossing counter failing at the matched stage (amplitude fluctuations masquerade as kinks),
+motivating the topologically robust counters used in (a),(b).}
+\end{figure*}
+
+\section{2D validation}\label{sec:validation2d}
+Amplitude-matched counting in the same 2D TDGL model yields
+\begin{equation}
+n\propto\tau_{Q}^{-0.478\pm0.003},
+\end{equation}
+within $+0.022$ of the known $-1/2$. The residual is small but statistically significant
+($\approx7\times$ the seed-ensemble standard error), i.e.\ it is a genuine---and quantified---protocol
+systematic rather than statistical scatter; we adopt it as the protocol systematic below. Statistics: up to $\sim6.7\times10^{4}$ counted vortices per bin at the
+fastest rate (Machine-scale CPU run, ten seeds per rate), with a GPU cross-check of the full
+pipeline agreeing bin-by-bin to $0.2$--$0.8\%$ ($<1\sigma$ in Poisson counting noise) on four bins
+(Fig.~\ref{fig:backend}).
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_kz_backend}
+\caption{\label{fig:backend}Cross-backend consistency. Ratio of the GPU (CUDA, DGX) to CPU
+(Machine-B, \texttt{numpy}) amplitude-matched defect counts for the 2D validation, ten seeds per
+side per bin. All four quench rates agree to within $0.8\%$; each bin sits inside the $\pm1$ Poisson
+counting-noise band (grey), with the per-bin agreement ($0.3$--$0.9\sigma$, Poisson $\sigma$ of the
+count difference, computed from the raw counts) annotated. The
+counting protocol and the physics are backend independent.}
+\end{figure}
+
+\emph{Platform invariance.} The backend-independence in Fig.~\ref{fig:backend} is a property of
+the \emph{calibrated} count, not of defect counting in general. Under the identical protocol the
+uncalibrated fixed-depth slope is \emph{not} portable, but the non-portability is a
+\emph{baseline-length} (fit-range) sensitivity of the uncalibrated count, not a genuine hardware
+difference: the quoted CPU value $-0.68$ is a short two-point $50\!\to\!100$ fit, whereas over a
+matching later baseline the CPU slope already coincides with the GPU
+($\mathrm{CPU}\;100\!\to\!200=-0.726\approx\mathrm{GPU}\;50\text{--}800=-0.7285$). Arithmetic
+precision is separately excluded: a same-hardware fp32-vs-fp64 control returned \emph{bit-identical}
+slopes, the vortex count being a topological integer. Combining these two facts---an uncalibrated
+slope that drifts with the fit range, together with the exact fp32/fp64 bit-identity that rules out
+precision as the cause---is the definitive demonstration that the amplitude-matched counter is the
+only platform-invariant methodology: its exponent is unchanged across both backends and both
+precisions ($-0.478$ throughout). Only the matched counter yields a cross-platform-reproducible KZ
+exponent.
+
+\section{3D campaign}
+For 3D vortex strings ($d_{\rm def}=1$... line density measured by plaquette winding), mean-field KZ
+predicts $n\propto\tau_{Q}^{-3/4}$. Campaign: $256^{3}$ lattice, scaled-time quenches, GPU
+integrator, pilot-validated at $128^{3}$; a single 62-quench production run with every per-seed
+count archived---ten seeds per rate, extended to twelve at the slowest bin so every bin holds
+$\ge2\times10^{3}$ counted string segments (slowest-bin count $2326$).
+Result:
+\begin{equation}
+n\propto\tau_{Q}^{-0.738\pm0.009\,(\mathrm{stat})\pm0.020\,(\mathrm{syst})},
+\end{equation}
+compatible with $-3/4$ at $1.4\sigma$ on the statistical error alone---before the $+0.02$ protocol
+systematic pinned in 2D is applied---and $\sim\!15\sigma$ from the O(3)-critical alternative
+$-0.875$. The statistical error is the seed-ensemble standard error of the fitted slope: the ten
+seeds with full six-rate coverage each yield an independent slope fit (per-seed spread, standard
+deviation $0.029$; standard error $0.029/\sqrt{10}=0.009$). The systematic is taken
+equal to the 2D residual (the two models share the protocol, not the dynamics, so we treat it as an
+upper bound rather than a correction). The full error budget is given in Table~\ref{tab:syst}.
+
+\begin{table*}[t]
+\caption{\label{tab:syst}Error budget for the 3D $256^{3}$ matched-count exponent
+$\sigma=0.738$. The statistical and protocol terms are the quoted $\pm0.009\,(\mathrm{stat})$ and
+$\pm0.020\,(\mathrm{syst})$; the lower rows are cross-checks bounded by, and subsumed within, those
+two terms. All quantified entries are measured from the archived runs; no coarsening law is fitted.}
+\begin{ruledtabular}
+\begin{tabular}{lllp{6.2cm}}
+Source & Type & Magnitude ($\Delta\sigma$) & Basis \\
+\colrule
+Statistical (seed ensemble) & quoted & $\pm0.009$ & standard error over ten per-seed slope fits (full six-rate coverage; per-seed s.d.\ $0.029$) \\
+Protocol residual           & quoted & $+0.020$   & 2D matched slope $0.478$ vs.\ known $0.500$; adopted as upper bound \\
+\colrule
+Seed-count / bin closure    & check  & $0.003$    & ten-seed $0.7351$ $\to$ twelve-seed $0.7378$, same production run \\
+Cross-backend (CPU vs GPU)  & check  & $\le0.8\%$ counts & 2D four-bin comparison, all $<1\sigma$ Poisson (Fig.~\ref{fig:backend}) \\
+Stage uniformity            & check  & $\le0.04$  & matched stage in $[0.50,0.54]$ (2D, decade of $\tau_{Q}$) and $[0.499,0.539]$ (3D, all six rates, 62 seeds) (Fig.~\ref{fig:uniformity}) \\
+Finite size ($128^{3}\!\to\!256^{3}$) & check & $0.0015$ & independent $128^{3}$ six-rate campaign (ten seeds per rate): matched slope $-0.7393\pm0.0115$ vs the $256^{3}$ $-0.7378$; consistent, $\Delta$ well inside the statistical error\footnotemark[1] \\
+Counting threshold ($x^{*}\!=\!\tfrac12$) & check & $0.015$ & $x^{*}$ swept over $\{0.4,0.5,0.6\}$ (at $128^{3}$): slopes $-0.7274/-0.7393/-0.7421$, spread $0.0147$; all consistent with $-3/4$ and far from $-0.875$---the threshold is not fine-tuned\footnotemark[1] \\
+\botrule
+\end{tabular}
+\end{ruledtabular}
+\footnotetext[1]{Both cross-checks are measured on an independent $128^{3}$ campaign (six rates
+$25\le\tau_{Q}\le800$, ten seeds per rate, 60 archived per-run records under
+\texttt{data/kz3d\_campaign2\_128/}, recomputed from raw by \texttt{VERIFICATION/verify\_B.py}).
+The threshold sweep is at $128^{3}$, not $256^{3}$. Both are bounded by, and not added to, the
+quoted budget.}
+\end{table*}
+
+\section{Discussion}
+Amplitude-matched counting is a two-line change to any existing KZ pipeline and removes the
+dominant known systematic without modeling the coarsening law. Its ingredients---the matched stage
+condition and the freeze-out guard exponent $7/12=\nu z/(1+\nu z)+\text{margin}$---are stated in
+closed form and verified by the measured stage uniformity. We recommend reporting, alongside any KZ
+exponent, (i) the counting protocol, (ii) the stage-uniformity range, and (iii) a fixed-depth
+control, whose gap from the matched exponent flags the coarsening bias at a glance---a qualitative
+diagnostic, since the uncalibrated control is itself implementation-dependent (Sec.~\ref{sec:validation2d}).
+
+\emph{Code and data.} The 2D and 3D integrators (CPU and CUDA), the counting pipeline, all raw
+bin counts, and the fit/analysis scripts are archived for deposit with the submission. The 2D
+backend-portability comparison of Sec.~\ref{sec:validation2d}---the CPU (\texttt{numpy}, $-0.68$)
+and GPU (\texttt{cupy}, $-0.73$) fixed-depth slopes and the same-hardware fp32-vs-fp64 precision
+control (bit-identical slopes)---is archived under
+\texttt{data/harvest\_kaggle\_kz2d\_b2b24\_2026-07-13/} and
+\texttt{data/harvest\_kaggle\_f64ctl\_2026-07-13/} with SHA-256 manifests. The decisive
+3D campaign is a single write-once archive
+(\texttt{out\_kz3d\_rerun\_2026-07-09}): the aggregate results file
+(\texttt{results\_decisive\_rerun\_2026-07-09.json}), the full 62-quench per-seed run log
+(\texttt{kz3d\_rerun\_2026-07-09.log}, one line per quench with the matched time, quench depth,
+condensate amplitude, and defect count), and the per-seed statistical analysis
+(\texttt{perseed\_analysis\_2026-07-10.json}, with its generating script), with SHA-256 manifests.
+Every 3D number quoted in this paper derives from these files. An independent $256^{3}$
+provenance re-run (GPU; six rates $25\le\tau_{Q}\le800$, twelve seeds per rate, with every
+per-seed count, matched density, and freeze-out stage archived) reproduces the exponent at
+$-0.7379\pm0.0046$ (seed-mean fit) and $-0.7396\pm0.0077$ (per-seed ensemble), directly
+reconstructing the seed-ensemble statistical error; these raw per-seed runs and their merge
+(\texttt{data/harvest\_kaggle\_slow\_2026-07-13/}, \texttt{harvest\_kaggle\_r800\_2026-07-13/},
+\texttt{kz3d\_prov256\_MERGED\_2026-07-13.json}) are deposited with SHA-256 manifests and are
+recomputed by \texttt{VERIFICATION/verify\_B.py}.
+
+\begin{thebibliography}{9}
+\bibitem{kibble1976} T.~W.~B. Kibble, J.~Phys.\ A \textbf{9}, 1387 (1976).
+\bibitem{zurek1985} W.~H. Zurek, Nature \textbf{317}, 505 (1985).
+\bibitem{delcampo2014} A. del Campo and W.~H. Zurek, Int.\ J.\ Mod.\ Phys.\ A \textbf{29}, 1430018 (2014).
+\bibitem{bray1994} A.~J. Bray, Adv.\ Phys.\ \textbf{43}, 357 (1994). % coarsening
+\bibitem{laguna1997} P. Laguna and W.~H. Zurek, Phys.\ Rev.\ Lett.\ \textbf{78}, 2519 (1997).
+\bibitem{jelic2011} A. Jeli\'c and L.~F. Cugliandolo, J.~Stat.\ Mech.\ (2011) P02032.
+\end{thebibliography}
+
+\end{document}

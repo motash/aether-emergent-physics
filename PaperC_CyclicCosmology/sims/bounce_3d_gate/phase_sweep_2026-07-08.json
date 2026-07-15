@@ -1,0 +1,236 @@
+{
+ "o3": "phase map sigma_c/kappa vs KE/|PE| (2026-07-08); diagnostics rmin@bounce, virial",
+ "params": {
+  "N": 251,
+  "NB": 618,
+  "l0": 0.5,
+  "kappa": 2.0
+ },
+ "cells": [
+  {
+   "sigma_c": 0.7,
+   "ke_frac": 0.3,
+   "n_bounces": 2,
+   "snapped_frac": 1.0,
+   "rmin_bounce": [
+    0.288,
+    0.338
+   ],
+   "a_min": 0.454,
+   "virial_end": 0.433,
+   "regime": "SHRED"
+  },
+  {
+   "sigma_c": 0.7,
+   "ke_frac": 0.4,
+   "n_bounces": 1,
+   "snapped_frac": 0.997,
+   "rmin_bounce": [
+    0.439
+   ],
+   "a_min": 0.458,
+   "virial_end": 0.502,
+   "regime": "SHRED"
+  },
+  {
+   "sigma_c": 0.7,
+   "ke_frac": 0.5,
+   "n_bounces": 1,
+   "snapped_frac": 1.0,
+   "rmin_bounce": [
+    0.358
+   ],
+   "a_min": 0.52,
+   "virial_end": 0.686,
+   "regime": "SHRED"
+  },
+  {
+   "sigma_c": 1.0,
+   "ke_frac": 0.3,
+   "n_bounces": 3,
+   "snapped_frac": 0.937,
+   "rmin_bounce": [
+    0.288,
+    0.399,
+    0.323
+   ],
+   "a_min": 0.454,
+   "virial_end": 0.268,
+   "regime": "CYCLIC"
+  },
+  {
+   "sigma_c": 1.0,
+   "ke_frac": 0.4,
+   "n_bounces": 8,
+   "snapped_frac": 0.981,
+   "rmin_bounce": [
+    0.394,
+    0.463,
+    0.406,
+    0.37,
+    0.365,
+    0.38
+   ],
+   "a_min": 0.444,
+   "virial_end": 0.315,
+   "regime": "CYCLIC"
+  },
+  {
+   "sigma_c": 1.0,
+   "ke_frac": 0.5,
+   "n_bounces": 3,
+   "snapped_frac": 0.976,
+   "rmin_bounce": [
+    0.316,
+    0.378,
+    0.346
+   ],
+   "a_min": 0.427,
+   "virial_end": 0.332,
+   "regime": "CYCLIC"
+  },
+  {
+   "sigma_c": 1.5,
+   "ke_frac": 0.3,
+   "n_bounces": 3,
+   "snapped_frac": 0.377,
+   "rmin_bounce": [
+    0.288,
+    0.396,
+    0.435
+   ],
+   "a_min": 0.454,
+   "virial_end": 0.291,
+   "regime": "CYCLIC"
+  },
+  {
+   "sigma_c": 1.5,
+   "ke_frac": 0.4,
+   "n_bounces": 2,
+   "snapped_frac": 0.422,
+   "rmin_bounce": [
+    0.394,
+    0.243
+   ],
+   "a_min": 0.444,
+   "virial_end": 0.352,
+   "regime": "MARGINAL"
+  },
+  {
+   "sigma_c": 1.5,
+   "ke_frac": 0.5,
+   "n_bounces": 2,
+   "snapped_frac": 0.392,
+   "rmin_bounce": [
+    0.316,
+    0.264
+   ],
+   "a_min": 0.427,
+   "virial_end": 0.385,
+   "regime": "MARGINAL"
+  },
+  {
+   "sigma_c": 2.0,
+   "ke_frac": 0.3,
+   "n_bounces": 19,
+   "snapped_frac": 0.146,
+   "rmin_bounce": [
+    0.288,
+    0.396,
+    0.353,
+    0.31,
+    0.326,
+    0.367
+   ],
+   "a_min": 0.454,
+   "virial_end": 0.396,
+   "regime": "CYCLIC"
+  },
+  {
+   "sigma_c": 2.0,
+   "ke_frac": 0.4,
+   "n_bounces": 17,
+   "snapped_frac": 0.16,
+   "rmin_bounce": [
+    0.394,
+    0.319,
+    0.338,
+    0.345,
+    0.314,
+    0.335
+   ],
+   "a_min": 0.444,
+   "virial_end": 0.457,
+   "regime": "CYCLIC"
+  },
+  {
+   "sigma_c": 2.0,
+   "ke_frac": 0.5,
+   "n_bounces": 17,
+   "snapped_frac": 0.206,
+   "rmin_bounce": [
+    0.316,
+    0.392,
+    0.407,
+    0.32,
+    0.345,
+    0.355
+   ],
+   "a_min": 0.427,
+   "virial_end": 0.431,
+   "regime": "CYCLIC"
+  },
+  {
+   "sigma_c": 3.0,
+   "ke_frac": 0.3,
+   "n_bounces": 19,
+   "snapped_frac": 0.003,
+   "rmin_bounce": [
+    0.288,
+    0.395,
+    0.333,
+    0.31,
+    0.342,
+    0.337
+   ],
+   "a_min": 0.454,
+   "virial_end": 0.681,
+   "regime": "CYCLIC"
+  },
+  {
+   "sigma_c": 3.0,
+   "ke_frac": 0.4,
+   "n_bounces": 18,
+   "snapped_frac": 0.005,
+   "rmin_bounce": [
+    0.394,
+    0.319,
+    0.338,
+    0.344,
+    0.354,
+    0.319
+   ],
+   "a_min": 0.444,
+   "virial_end": 0.781,
+   "regime": "CYCLIC"
+  },
+  {
+   "sigma_c": 3.0,
+   "ke_frac": 0.5,
+   "n_bounces": 17,
+   "snapped_frac": 0.005,
+   "rmin_bounce": [
+    0.316,
+    0.336,
+    0.301,
+    0.324,
+    0.333,
+    0.323
+   ],
+   "a_min": 0.427,
+   "virial_end": 0.863,
+   "regime": "CYCLIC"
+  }
+ ],
+ "wall_s": 3361.3
+}

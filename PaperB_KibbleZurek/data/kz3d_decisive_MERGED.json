@@ -1,0 +1,17 @@
+{
+ "mode": "decisive+topup MERGED (o3 gate-i closure)",
+ "N": 256,
+ "taus": [25, 50, 100, 200, 400, 800],
+ "n": [0.00014986395835876466, 8.785724639892578e-05, 5.4275989532470704e-05,
+       3.14176082611084e-05, 1.9347667694091798e-05, 1.1553367e-05],
+ "bin_counts": [25143, 14740, 9106, 5271, 3246, 2326],
+ "seeds_per_tau": [10, 10, 10, 10, 10, 12],
+ "slope_merged": -0.7378,
+ "slope_decisive_only": -0.7351,
+ "prediction_MF": -0.75,
+ "prediction_O3_critical": -0.875,
+ "PASS": true,
+ "counts_ok": true,
+ "_notes": "tau=800 merged over 12 seeds (decisive 1..10: bin 1964; topup 11,12: bin 362; n_merged=(10*1.1706e-5+2*1.0788e-5)/12). The topup JSON's own slope=-1.673 is a degenerate single-tau fit -- ignore. Status per o3: PASS, counts spec MET; ledger entry still HELD on the 2D amplitude-matched cross-check (Machine-B, known answer -0.50).",
+ "_provenance": "DGX spark-00c5; decisive 61,750s + topup 5,834s = 18.8 GPU-h total; 2026-07-03"
+}

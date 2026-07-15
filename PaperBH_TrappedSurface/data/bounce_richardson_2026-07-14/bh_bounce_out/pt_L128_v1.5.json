@@ -1,0 +1,12 @@
+{
+ "tau_trap": 16.91,
+ "r_h_max": 33.0,
+ "rho_peak": 8.479,
+ "t_peak": 16.51,
+ "bounce": true,
+ "trapped_forms": true,
+ "L": 128,
+ "v0": 1.5,
+ "alpha": 0.6,
+ "wall_s": 11.3
+}

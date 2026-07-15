@@ -1,0 +1,44 @@
+{
+ "_description": "Softened-well envelope predictions for Paper H (reproducer; see diag_softened_well.py).",
+ "params": {
+  "omega0": 2.0,
+  "c": 1.0,
+  "m_eff": 2.0,
+  "r_core": 1.5,
+  "g_prod": 0.05,
+  "a_B_prod": 10.0,
+  "g_pilot": 0.0625,
+  "yukawa_lambda_over_aB": 4.2,
+  "grid": {
+   "Rmax": 800.0,
+   "N": 40000
+  }
+ },
+ "coulomb_prod_softened": {
+  "E_1s": -0.002283861907473394,
+  "E_2s": -0.0005981822297150589,
+  "E_2p": -0.0006227478801524675,
+  "E_3s": -0.00026981567672389596,
+  "E_3p": -0.000277113223030272,
+  "ratio_E2s_over_E1s": 0.26191698708124606,
+  "bare_ratio": 0.25,
+  "split_2s2p_frac_of_E2s": 0.04106716852673867
+ },
+ "measured_vs_pred_deviation_pct": {
+  "1s": 0.6192244637790267,
+  "2s": 1.2560602862716876,
+  "2p": 0.35195771164055245
+ },
+ "yukawa_prod_softened": {
+  "E_1s": -0.0013086170547628403,
+  "E_2s_residual_binding": -1.7432541612296186e-05,
+  "E_2p_bound": false,
+  "E_1s_measured": -0.0013172344402310188,
+  "E_1s_deviation_pct": 0.6585108635727044
+ },
+ "critical_screenings_softened_well_aB": {
+  "lambda_c_2s": 3.4733262563117933,
+  "lambda_c_2p": 4.552132781650016
+ },
+ "pilot_softened_ratio_E2s_over_E1s": 0.26580472399650185
+}

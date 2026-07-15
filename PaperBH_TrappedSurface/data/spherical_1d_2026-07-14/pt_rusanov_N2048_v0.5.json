@@ -1,0 +1,15 @@
+{
+ "tau_trap": 3.49,
+ "r_h_max": 18.34375,
+ "rho_peak": 3.089,
+ "t_peak": 40.0,
+ "reversal": false,
+ "bounce": false,
+ "trapped_forms": true,
+ "scheme": "rusanov",
+ "N": 2048,
+ "v0": 0.5,
+ "alpha": 0.6,
+ "dr": 0.0625,
+ "wall_s": 1.8
+}

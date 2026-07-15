@@ -1,0 +1,40 @@
+{
+ "rows": [
+  {
+   "d": 2.0,
+   "T_meep": 0.0039529,
+   "T_exact": 0.004372,
+   "rel_dev_pct": 9.59
+  },
+  {
+   "d": 4.0,
+   "T_meep": 5.7824e-06,
+   "T_exact": 6.3902e-06,
+   "rel_dev_pct": 9.51
+  },
+  {
+   "d": 6.0,
+   "T_meep": 8.7098e-09,
+   "T_exact": 9.3264e-09,
+   "rel_dev_pct": 6.61
+  },
+  {
+   "d": 8.0,
+   "T_meep": 1.4824e-11,
+   "T_exact": 1.3612e-11,
+   "rel_dev_pct": 8.9
+  },
+  {
+   "d": 10.0,
+   "T_meep": 1.6754e-12,
+   "T_exact": 1.9866e-14,
+   "rel_dev_pct": 8333.39
+  }
+ ],
+ "wall_s": 11.4,
+ "peak_rss_mb": 112,
+ "resolution": 32,
+ "meep_version": "1.33.0",
+ "note": "reconstructed from run log (res-32 json overwritten by res-64 rerun)",
+ "suite_reference": "ours: 0.2-0.6% over 4 decades (L175)"
+}

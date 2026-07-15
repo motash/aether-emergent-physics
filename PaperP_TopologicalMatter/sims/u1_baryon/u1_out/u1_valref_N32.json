@@ -1,0 +1,23 @@
+{
+ "backend": "cpu",
+ "engine": "fast_fp32dyn_fp64topo",
+ "N": 32,
+ "dt": 0.004,
+ "revert": true,
+ "mode": "RATTLE+revert(production)",
+ "B0": -1,
+ "B_relaxed": -1,
+ "B_final": -1,
+ "dB": 0,
+ "dB_cont_max": 0.0,
+ "dE_over_E": -1.1959689050316513e-05,
+ "reverts_per_step": 0.0,
+ "min_jacobian": 1.0023025065971555e-12,
+ "t_unwind": null,
+ "seed": 0,
+ "R_core_final": 2.0,
+ "inverted_at": null,
+ "steps": 300,
+ "s_per_step": 0.44944045225779217,
+ "PASS": true
+}

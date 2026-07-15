@@ -1,0 +1,64 @@
+{
+ "N": 2048,
+ "taus": [
+  50,
+  100,
+  200,
+  400,
+  800
+ ],
+ "seeds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "backend": "Tesla P100-PCIE-16GB",
+ "arms": {
+  "f64": {
+   "n_seed_slopes": 4,
+   "fixed_slope_mean": -0.7302893580893552,
+   "fixed_slope_sem": 0.007945642101100865,
+   "matched_slope_mean": -0.47412333247858285,
+   "matched_slope_sem": 0.0014680799665075703,
+   "per_seed_fixed": [
+    -0.7569743617812348,
+    -0.7152987378750348,
+    -0.7228698693883472,
+    -0.7260144633128043
+   ],
+   "per_seed_matched": [
+    -0.4773929791460539,
+    -0.47669559532832606,
+    -0.4714401398984674,
+    -0.4709646155414842
+   ]
+  },
+  "f32": {
+   "n_seed_slopes": 4,
+   "fixed_slope_mean": -0.7302893580893552,
+   "fixed_slope_sem": 0.007945642101100865,
+   "matched_slope_mean": -0.47412333247858285,
+   "matched_slope_sem": 0.0014680799665075703,
+   "per_seed_fixed": [
+    -0.7569743617812348,
+    -0.7152987378750348,
+    -0.7228698693883472,
+    -0.7260144633128043
+   ],
+   "per_seed_matched": [
+    -0.4773929791460539,
+    -0.47669559532832606,
+    -0.4714401398984674,
+    -0.4709646155414842
+   ]
+  }
+ },
+ "fixed_slope_f64_minus_f32": 0.0,
+ "verdict": "precision-insensitive: f64~f32 -> GPU value robust, CPU -0.68 was the f32 outlier",
+ "reference": {
+  "cpu_machineB_fixed": -0.68,
+  "gpu_kaggle_fixed": -0.7285,
+  "matched_both": -0.478
+ }
+}
